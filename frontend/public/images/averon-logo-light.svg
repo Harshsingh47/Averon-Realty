@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none" role="img" aria-label="AVERON Property Consultants">
+  <g transform="translate(2, 4)">
+    <rect x="0" y="0" width="48" height="48" rx="4" fill="#1B4234" stroke="#C5A059" stroke-width="1.2" />
+    <path d="M12 36L24 11L36 36" stroke="#C5A059" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+    <path d="M17.5 27.5H30.5" stroke="#C5A059" stroke-width="2.2" />
+    <path d="M9 39.5H39" stroke="#FBF9F5" stroke-width="1.2" stroke-opacity="0.4" />
+  </g>
+  <text x="64" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" letter-spacing="4.5" fill="#FBF9F5">AVERON</text>
+  <text x="65" y="44" font-family="Arial, Helvetica, sans-serif" font-size="9.2" font-weight="600" letter-spacing="2.6" fill="#C5A059">PROPERTY CONSULTANTS</text>
+</svg>

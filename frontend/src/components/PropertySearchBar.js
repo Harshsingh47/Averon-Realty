@@ -1,0 +1,171 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Building2, IndianRupee, MapPin, Maximize2, Search } from 'lucide-react';
+import { PROPERTY_CATEGORIES } from '@/data/properties';
+
+const QUICK_DISCOVERY_LINKS = [
+  { label: 'All Mandates', href: '/buy-properties' },
+  { label: 'Solan Land & Plots', href: '/locations/solan' },
+  { label: 'Kasauli Villas', href: '/locations/kasauli' },
+  { label: 'Shimla Resorts', href: '/locations/shimla' },
+  { label: 'Chandigarh Homes', href: '/locations/chandigarh' },
+  { label: 'Mohali Commercial', href: '/locations/mohali' },
+];
+
+const PRICE_PRESETS = [
+  { label: 'Any Min Price', value: '' },
+  { label: '₹50 Lakh', value: '5000000' },
+  { label: '₹1 Crore', value: '10000000' },
+  { label: '₹2 Crore', value: '20000000' },
+  { label: '₹5 Crore', value: '50000000' },
+];
+
+const MAX_PRICE_PRESETS = [
+  { label: 'Any Max Price', value: '' },
+  { label: '₹1 Crore', value: '10000000' },
+  { label: '₹2.5 Crore', value: '25000000' },
+  { label: '₹5 Crore', value: '50000000' },
+  { label: '₹10 Crore', value: '100000000' },
+  { label: '₹20 Crore+', value: '200000000' },
+];
+
+export default function PropertySearchBar({ variant = 'hero' }) {
+  const router = useRouter();
+  const [location, setLocation] = useState('');
+  const [category, setCategory] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [minArea, setMinArea] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (location.trim()) params.set('q', location.trim());
+    if (category) params.set('category', category);
+    if (minPrice) params.set('minPrice', minPrice);
+    if (maxPrice) params.set('maxPrice', maxPrice);
+    if (minArea) params.set('minArea', minArea);
+    router.push(`/buy-properties?${params.toString()}`);
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className={variant === 'hero' ? 'averon-hero-search-panel p-3 p-md-4' : 'bg-white border border-averon rounded-3 p-3 p-md-4 shadow-sm'}
+      aria-label="Search AVERON properties"
+    >
+      <div className="row g-3 align-items-end">
+        <div className="col-12 col-md-6 col-lg-3">
+          <label htmlFor={`search-loc-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
+            <MapPin size={13} className="text-averon-gold-dark" />
+            <span>Location</span>
+          </label>
+          <input
+            id={`search-loc-${variant}`}
+            type="text"
+            className="form-control"
+            placeholder="Solan, Kasauli, Shimla, Chandigarh..."
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+          />
+        </div>
+
+        <div className="col-12 col-md-6 col-lg-3">
+          <label htmlFor={`search-cat-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
+            <Building2 size={13} className="text-averon-gold-dark" />
+            <span>Property Type</span>
+          </label>
+          <select
+            id={`search-cat-${variant}`}
+            className="form-select"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="">All Property Categories</option>
+            {PROPERTY_CATEGORIES.map((cat) => (
+              <option key={cat.slug} value={cat.name}>
+                {cat.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="col-6 col-md-4 col-lg-2">
+          <label htmlFor={`search-min-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
+            <IndianRupee size={13} className="text-averon-gold-dark" />
+            <span>Min Price</span>
+          </label>
+          <select
+            id={`search-min-${variant}`}
+            className="form-select"
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value)}
+          >
+            {PRICE_PRESETS.map((p) => (
+              <option key={p.label} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="col-6 col-md-4 col-lg-2">
+          <label htmlFor={`search-max-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
+            <IndianRupee size={13} className="text-averon-gold-dark" />
+            <span>Max Price</span>
+          </label>
+          <select
+            id={`search-max-${variant}`}
+            className="form-select"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+          >
+            {MAX_PRICE_PRESETS.map((p) => (
+              <option key={p.label} value={p.value}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="col-12 col-md-4 col-lg-2">
+          <label htmlFor={`search-area-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
+            <Maximize2 size={13} className="text-averon-gold-dark" />
+            <span>Min Area (Sq Ft)</span>
+          </label>
+          <div className="input-group">
+            <input
+              id={`search-area-${variant}`}
+              type="number"
+              min="0"
+              className="form-control"
+              placeholder="e.g. 2500"
+              value={minArea}
+              onChange={(e) => setMinArea(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="col-12 d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2 border-top border-averon mt-3">
+          <div className="d-flex flex-wrap align-items-center gap-2">
+            <span className="small text-averon-muted fw-semibold me-1" style={{ fontSize: '0.74rem' }}>
+              Quick Access:
+            </span>
+            {QUICK_DISCOVERY_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} className="averon-quick-pill">
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <button type="submit" className="btn btn-averon-primary d-inline-flex align-items-center gap-2 px-4 ms-auto">
+            <Search size={16} className="text-averon-gold" />
+            <span>Search Properties</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,23 @@
+{
+  "name": "averon-frontend",
+  "version": "1.0.0",
+  "description": "AVERON Property Consultants - Next.js Public Website & Portals",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3"
+  }
+}
