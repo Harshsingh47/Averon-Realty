@@ -114,17 +114,21 @@ export default function SalesExecutiveWorkspacePage() {
   }
 
   return (
-    <section className="py-5 bg-averon-ivory">
-      <div className="container">
-        <div className="mb-4 pb-3 border-bottom border-averon">
-          <span className="averon-eyebrow d-inline-flex align-items-center gap-1">
-            <Briefcase size={14} /> AVERON Sales Executive Workspace
+    <div className="bg-averon-ivory">
+      <section className="bg-averon-atelier py-4 border-bottom border-averon-gold">
+        <div className="container py-2">
+          <span className="averon-eyebrow averon-eyebrow-light d-inline-flex align-items-center gap-1">
+            <Briefcase size={13} /> AVERON Sales Executive Workspace
           </span>
-          <h1 className="averon-section-title mb-1">Welcome, {user.name}</h1>
-          <p className="small text-averon-muted mb-0">
+          <h1 className="h2 font-serif text-white mb-1">Welcome, {user.name}</h1>
+          <p className="small text-light text-opacity-80 mb-0">
             Manage your assigned buyer leads, seller leads, follow-up dates, notes, and scheduled site visits.
           </p>
         </div>
+      </section>
+
+      <section className="py-5">
+        <div className="container">
 
         <div className="row g-3 mb-4">
           <div className="col-sm-4">
@@ -370,7 +374,8 @@ export default function SalesExecutiveWorkspacePage() {
             )}
           </div>
         )}
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }

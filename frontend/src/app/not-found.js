@@ -1,24 +1,32 @@
 import Link from 'next/link';
+import EditorialHeader from '@/components/EditorialHeader';
 
 export default function NotFound() {
   return (
-    <section className="py-5 bg-averon-ivory">
-      <div className="container py-5 text-center">
-        <span className="averon-eyebrow">404</span>
-        <h1 className="averon-section-title mb-3">Page or Property Not Found</h1>
-        <p className="text-averon-muted mb-4 mx-auto" style={{ maxWidth: '520px' }}>
-          The listing you requested may have been archived, sold, or moved. Browse all currently approved
-          properties on AVERON.
-        </p>
-        <div className="d-flex justify-content-center gap-3">
-          <Link href="/" className="btn btn-averon-outline">
-            Return Home
-          </Link>
-          <Link href="/buy-properties" className="btn btn-averon-primary">
-            Browse Properties
-          </Link>
+    <div className="bg-averon-ivory">
+      <EditorialHeader
+        eyebrow="404 · Not Found"
+        title="Page or Property Not Found"
+        subtitle="The listing or page you requested may have been archived, sold, or moved."
+        centered
+      />
+
+      <section className="py-5">
+        <div className="container py-4 text-center">
+          <p className="text-averon-muted mb-4 mx-auto" style={{ maxWidth: '520px' }}>
+            Explore all currently approved buying opportunities across Himachal Pradesh and Chandigarh Tricity, or
+            return to the AVERON homepage.
+          </p>
+          <div className="d-flex flex-wrap justify-content-center gap-3">
+            <Link href="/" className="btn btn-averon-outline">
+              Return Home
+            </Link>
+            <Link href="/buy-properties" className="btn btn-averon-primary">
+              Browse Properties
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

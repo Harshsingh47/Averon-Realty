@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, UserPlus } from 'lucide-react';
 import { getDashboardPathForRole, useAuth } from '@/components/AuthProvider';
+import { SubtleEntrance } from '@/components/MotionPrimitives';
 import { registerUser } from '@/lib/api';
 
 export default function RegisterClient() {
@@ -46,16 +47,22 @@ export default function RegisterClient() {
 
   return (
     <section className="py-5 bg-averon-ivory">
-      <div className="container py-4">
-        <div className="bg-white border border-averon rounded-3 p-4 p-md-5 mx-auto shadow-sm" style={{ maxWidth: '560px' }}>
-          <div className="text-center mb-4">
-            <img src="/images/averon-mark.svg" alt="AVERON" width={48} height={48} className="mb-3" />
-            <span className="averon-eyebrow">Partner &amp; Owner Onboarding</span>
-            <h1 className="h3 font-serif text-averon-green mb-1">Create AVERON Account</h1>
-            <p className="small text-averon-muted mb-0">
-              Register as a Property Owner or Authorized Broker / Agent
-            </p>
-          </div>
+      <div className="container py-3 py-lg-4">
+        <SubtleEntrance className="mx-auto" y={12} delay={0.04}>
+          <div
+            className="bg-white border border-averon rounded-2 p-4 p-md-5 mx-auto shadow-sm"
+            style={{ maxWidth: '620px', borderTop: '2px solid var(--averon-gold)' }}
+          >
+            <div className="text-center mb-4">
+              <img src="/images/averon-mark.svg" alt="AVERON" width={46} height={46} className="mb-3" />
+              <div>
+                <span className="averon-eyebrow">Partner &amp; Owner Onboarding</span>
+              </div>
+              <h1 className="h2 font-serif text-averon-green mb-1">Create AVERON Account</h1>
+              <p className="small text-averon-muted mb-0">
+                Register as a Property Owner or Authorized Broker / Agent
+              </p>
+            </div>
 
           {error && <div className="alert alert-danger small py-2 mb-3">{error}</div>}
 
@@ -199,7 +206,8 @@ export default function RegisterClient() {
               Sign In
             </Link>
           </div>
-        </div>
+          </div>
+        </SubtleEntrance>
       </div>
     </section>
   );

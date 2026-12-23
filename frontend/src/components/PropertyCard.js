@@ -9,6 +9,12 @@ export default function PropertyCard({ property }) {
     .filter((item, idx, arr) => arr.indexOf(item) === idx)
     .join(', ');
 
+  const shortExcerpt = property.description
+    ? property.description.length > 108
+      ? `${property.description.slice(0, 105).trim()}...`
+      : property.description
+    : '';
+
   return (
     <article className="averon-property-card">
       <Link href={`/property/${property.slug}`} className="averon-card-media d-block text-decoration-none">
@@ -30,7 +36,7 @@ export default function PropertyCard({ property }) {
         <div className="position-absolute bottom-0 start-0 end-0 p-3 d-flex justify-content-between align-items-center averon-card-media-overlay">
           <span
             className="text-light text-opacity-90 font-monospace fw-medium"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.06em' }}
+            style={{ fontSize: '0.7rem', letterSpacing: '0.07em' }}
           >
             {property.id}
           </span>
@@ -61,26 +67,23 @@ export default function PropertyCard({ property }) {
           </Link>
         </h3>
 
-        <p className="small text-averon-muted d-flex align-items-start gap-1 mb-3">
+        <p className="small text-averon-muted d-flex align-items-start gap-1 mb-2">
           <MapPin size={14} className="text-averon-gold-dark flex-shrink-0 mt-1" />
           <span>{locationLabel}</span>
         </p>
 
-        {/* Key Highlights */}
-        <div className="d-flex flex-wrap gap-1 mb-3">
-          {property.features?.slice(0, 3).map((feat) => (
-            <span key={feat} className="averon-feature-pill">
-              {feat}
-            </span>
-          ))}
-        </div>
+        {shortExcerpt && (
+          <p className="small text-averon-muted mb-3" style={{ lineHeight: 1.58 }}>
+            {shortExcerpt}
+          </p>
+        )}
 
-        {/* Footer Price + View Details CTA */}
+        {/* Footer Price + View Property CTA */}
         <div className="mt-auto pt-3 border-top border-averon d-flex justify-content-between align-items-end gap-2">
           <div>
             <div
               className="text-uppercase text-averon-muted fw-semibold"
-              style={{ fontSize: '0.66rem', letterSpacing: '0.12em' }}
+              style={{ fontSize: '0.65rem', letterSpacing: '0.14em' }}
             >
               Asking Price
             </div>
@@ -91,9 +94,9 @@ export default function PropertyCard({ property }) {
 
           <Link
             href={`/property/${property.slug}`}
-            className="btn btn-averon-outline btn-sm d-inline-flex align-items-center gap-1"
+            className="btn btn-averon-outline btn-sm d-inline-flex align-items-center gap-1 averon-arrow-shift"
           >
-            <span>View Details</span>
+            <span>View Property</span>
             <ArrowRight size={14} />
           </Link>
         </div>

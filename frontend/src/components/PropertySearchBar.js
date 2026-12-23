@@ -6,15 +6,6 @@ import { useRouter } from 'next/navigation';
 import { Building2, IndianRupee, MapPin, Maximize2, Search } from 'lucide-react';
 import { PROPERTY_CATEGORIES } from '@/data/properties';
 
-const QUICK_DISCOVERY_LINKS = [
-  { label: 'All Mandates', href: '/buy-properties' },
-  { label: 'Solan Land & Plots', href: '/locations/solan' },
-  { label: 'Kasauli Villas', href: '/locations/kasauli' },
-  { label: 'Shimla Resorts', href: '/locations/shimla' },
-  { label: 'Chandigarh Homes', href: '/locations/chandigarh' },
-  { label: 'Mohali Commercial', href: '/locations/mohali' },
-];
-
 const PRICE_PRESETS = [
   { label: 'Any Min Price', value: '' },
   { label: '₹50 Lakh', value: '5000000' },
@@ -30,6 +21,15 @@ const MAX_PRICE_PRESETS = [
   { label: '₹5 Crore', value: '50000000' },
   { label: '₹10 Crore', value: '100000000' },
   { label: '₹20 Crore+', value: '200000000' },
+];
+
+const QUICK_DISCOVERY_LINKS = [
+  { label: 'All Properties', href: '/buy-properties' },
+  { label: 'Solan Land & Plots', href: '/locations/solan' },
+  { label: 'Kasauli Villas', href: '/locations/kasauli' },
+  { label: 'Shimla Resorts', href: '/locations/shimla' },
+  { label: 'Chandigarh Homes', href: '/locations/chandigarh' },
+  { label: 'Mohali Commercial', href: '/locations/mohali' },
 ];
 
 export default function PropertySearchBar({ variant = 'hero' }) {
@@ -54,13 +54,17 @@ export default function PropertySearchBar({ variant = 'hero' }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={variant === 'hero' ? 'averon-hero-search-panel p-3 p-md-4' : 'bg-white border border-averon rounded-3 p-3 p-md-4 shadow-sm'}
+      className={variant === 'hero' ? 'averon-search-panel p-4 p-lg-4' : 'bg-white border border-averon rounded-2 p-4 shadow-sm'}
       aria-label="Search AVERON properties"
     >
       <div className="row g-3 align-items-end">
         <div className="col-12 col-md-6 col-lg-3">
-          <label htmlFor={`search-loc-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
-            <MapPin size={13} className="text-averon-gold-dark" />
+          <label
+            htmlFor={`search-loc-${variant}`}
+            className="form-label text-uppercase text-averon-green fw-semibold d-flex align-items-center gap-1 mb-1"
+            style={{ fontSize: '0.69rem', letterSpacing: '0.12em' }}
+          >
+            <MapPin size={12} className="text-averon-gold-dark" />
             <span>Location</span>
           </label>
           <input
@@ -74,8 +78,12 @@ export default function PropertySearchBar({ variant = 'hero' }) {
         </div>
 
         <div className="col-12 col-md-6 col-lg-3">
-          <label htmlFor={`search-cat-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
-            <Building2 size={13} className="text-averon-gold-dark" />
+          <label
+            htmlFor={`search-cat-${variant}`}
+            className="form-label text-uppercase text-averon-green fw-semibold d-flex align-items-center gap-1 mb-1"
+            style={{ fontSize: '0.69rem', letterSpacing: '0.12em' }}
+          >
+            <Building2 size={12} className="text-averon-gold-dark" />
             <span>Property Type</span>
           </label>
           <select
@@ -94,8 +102,12 @@ export default function PropertySearchBar({ variant = 'hero' }) {
         </div>
 
         <div className="col-6 col-md-4 col-lg-2">
-          <label htmlFor={`search-min-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
-            <IndianRupee size={13} className="text-averon-gold-dark" />
+          <label
+            htmlFor={`search-min-${variant}`}
+            className="form-label text-uppercase text-averon-green fw-semibold d-flex align-items-center gap-1 mb-1"
+            style={{ fontSize: '0.69rem', letterSpacing: '0.12em' }}
+          >
+            <IndianRupee size={12} className="text-averon-gold-dark" />
             <span>Min Price</span>
           </label>
           <select
@@ -113,8 +125,12 @@ export default function PropertySearchBar({ variant = 'hero' }) {
         </div>
 
         <div className="col-6 col-md-4 col-lg-2">
-          <label htmlFor={`search-max-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
-            <IndianRupee size={13} className="text-averon-gold-dark" />
+          <label
+            htmlFor={`search-max-${variant}`}
+            className="form-label text-uppercase text-averon-green fw-semibold d-flex align-items-center gap-1 mb-1"
+            style={{ fontSize: '0.69rem', letterSpacing: '0.12em' }}
+          >
+            <IndianRupee size={12} className="text-averon-gold-dark" />
             <span>Max Price</span>
           </label>
           <select
@@ -132,27 +148,32 @@ export default function PropertySearchBar({ variant = 'hero' }) {
         </div>
 
         <div className="col-12 col-md-4 col-lg-2">
-          <label htmlFor={`search-area-${variant}`} className="form-label small fw-semibold text-averon-green d-flex align-items-center gap-1 mb-1">
-            <Maximize2 size={13} className="text-averon-gold-dark" />
+          <label
+            htmlFor={`search-area-${variant}`}
+            className="form-label text-uppercase text-averon-green fw-semibold d-flex align-items-center gap-1 mb-1"
+            style={{ fontSize: '0.69rem', letterSpacing: '0.12em' }}
+          >
+            <Maximize2 size={12} className="text-averon-gold-dark" />
             <span>Min Area (Sq Ft)</span>
           </label>
-          <div className="input-group">
-            <input
-              id={`search-area-${variant}`}
-              type="number"
-              min="0"
-              className="form-control"
-              placeholder="e.g. 2500"
-              value={minArea}
-              onChange={(e) => setMinArea(e.target.value)}
-            />
-          </div>
+          <input
+            id={`search-area-${variant}`}
+            type="number"
+            min="0"
+            className="form-control"
+            placeholder="e.g. 2500"
+            value={minArea}
+            onChange={(e) => setMinArea(e.target.value)}
+          />
         </div>
 
-        <div className="col-12 d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2 border-top border-averon mt-3">
+        <div className="col-12 d-flex justify-content-between align-items-center flex-wrap gap-3 pt-3 mt-2 border-top border-averon">
           <div className="d-flex flex-wrap align-items-center gap-2">
-            <span className="small text-averon-muted fw-semibold me-1" style={{ fontSize: '0.74rem' }}>
-              Quick Access:
+            <span
+              className="text-uppercase text-averon-muted fw-semibold me-1"
+              style={{ fontSize: '0.68rem', letterSpacing: '0.12em' }}
+            >
+              Curated Markets:
             </span>
             {QUICK_DISCOVERY_LINKS.map((item) => (
               <Link key={item.href} href={item.href} className="averon-quick-pill">
@@ -160,8 +181,11 @@ export default function PropertySearchBar({ variant = 'hero' }) {
               </Link>
             ))}
           </div>
-          <button type="submit" className="btn btn-averon-primary d-inline-flex align-items-center gap-2 px-4 ms-auto">
-            <Search size={16} className="text-averon-gold" />
+          <button
+            type="submit"
+            className="btn btn-averon-gold d-inline-flex align-items-center justify-content-center gap-2 px-4 ms-auto"
+          >
+            <Search size={15} />
             <span>Search Properties</span>
           </button>
         </div>

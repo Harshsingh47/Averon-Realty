@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, PhoneCall, Send } from 'lucide-react';
+import EditorialHeader from '@/components/EditorialHeader';
 import { postContactEnquiry } from '@/lib/api';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/config';
 
@@ -43,17 +44,11 @@ export default function ContactFormClient() {
 
   return (
     <div className="bg-averon-ivory">
-      <section className="bg-averon-atelier py-5 border-bottom border-averon-gold">
-        <div className="container py-2">
-          <span className="averon-eyebrow averon-eyebrow-light">Direct Consultancy Desk</span>
-          <h1 className="averon-section-title text-white mb-2">Contact AVERON Property Consultants</h1>
-          <div className="averon-divider mb-3" />
-          <p className="text-light text-opacity-85 mb-0" style={{ maxWidth: '680px' }}>
-            Reach out to discuss property acquisitions, schedule site inspections, or coordinate a confidential listing
-            submission across Himachal Pradesh and Chandigarh Tricity.
-          </p>
-        </div>
-      </section>
+      <EditorialHeader
+        eyebrow="Direct Consultancy Desk"
+        title="Contact AVERON Property Consultants"
+        subtitle="Reach out to discuss property acquisitions, schedule site inspections, or coordinate a confidential listing submission across Himachal Pradesh and Chandigarh Tricity."
+      />
 
       <section className="py-5">
         <div className="container py-2">

@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { ArrowRight, Building2, CheckCircle2, Compass, Handshake, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Building2, Compass, Handshake, MapPin, ShieldCheck } from 'lucide-react';
+import EditorialHeader from '@/components/EditorialHeader';
+import { Reveal } from '@/components/MotionPrimitives';
 import { SITE_CONFIG } from '@/lib/config';
 
 export const metadata = {
@@ -12,27 +14,16 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="bg-averon-ivory">
-      <section className="py-5 bg-averon-atelier text-light border-bottom border-averon-gold">
-        <div className="container py-4">
-          <div className="row align-items-center g-4">
-            <div className="col-lg-8">
-              <span className="averon-eyebrow averon-eyebrow-light">About The Consultancy</span>
-              <h1 className="averon-section-title text-white mb-3">
-                Structured Property Advisory Across Himachal &amp; Chandigarh Tricity
-              </h1>
-              <p className="lead text-light text-opacity-85 mb-0">
-                AVERON Property Consultants operates as a focused buying and selling consultancy, guiding buyers,
-                property owners, authorized agents, and institutional stakeholders through transparent real estate
-                transactions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <EditorialHeader
+        eyebrow="About The Consultancy"
+        title="Structured Property Advisory Across Himachal & Chandigarh Tricity"
+        subtitle="AVERON Property Consultants operates as a focused buying and selling consultancy, guiding buyers, property owners, authorized agents, and institutional stakeholders through transparent real estate transactions."
+        maxWidth="820px"
+      />
 
       <section className="py-5">
         <div className="container py-3">
-          <div className="row g-5 align-items-center">
+          <Reveal className="row g-5 align-items-center">
             <div className="col-lg-6">
               <span className="averon-eyebrow">Our Mandate</span>
               <h2 className="averon-section-title mb-3">Dedicated Exclusively to Property Sales &amp; Acquisitions</h2>
@@ -50,7 +41,7 @@ export default function AboutPage() {
               </p>
 
               <div className="d-flex flex-wrap gap-3">
-                <Link href="/buy-properties" className="btn btn-averon-primary d-inline-flex align-items-center gap-2">
+                <Link href="/buy-properties" className="btn btn-averon-primary d-inline-flex align-items-center gap-2 averon-arrow-shift">
                   <span>Explore Properties</span>
                   <ArrowRight size={15} />
                 </Link>
@@ -61,31 +52,31 @@ export default function AboutPage() {
             </div>
 
             <div className="col-lg-6">
-              <div className="rounded-3 overflow-hidden border border-averon shadow-sm">
+              <div className="rounded-2 overflow-hidden border border-averon bg-white p-2 shadow-sm">
                 <img
                   src="/images/villa-kasauli.jpg"
                   alt="AVERON Property Consultants Himachal architecture"
-                  className="w-100 object-fit-cover"
-                  style={{ maxHeight: '420px' }}
+                  className="w-100 object-fit-cover rounded-1"
+                  style={{ aspectRatio: '4 / 3' }}
                 />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="py-5 bg-averon-offwhite border-top border-bottom border-averon">
         <div className="container py-2">
-          <div className="text-center mb-5">
+          <Reveal className="text-center mb-5">
             <span className="averon-eyebrow">How We Operate</span>
             <h2 className="averon-section-title mb-2">Core Operating Principles</h2>
             <div className="averon-divider mx-auto" />
-          </div>
+          </Reveal>
 
           <div className="row g-4">
             <div className="col-md-6 col-lg-3">
-              <div className="bg-white border border-averon rounded-3 p-4 h-100 shadow-sm">
-                <ShieldCheck size={24} className="text-averon-green mb-3" />
+              <div className="bg-white border border-averon rounded-2 p-4 h-100">
+                <ShieldCheck size={22} className="text-averon-gold-dark mb-3" />
                 <h3 className="h5 font-serif text-averon-green mb-2">Pre-Publication Review</h3>
                 <p className="small text-averon-muted mb-0">
                   No external listing is auto-published. Submissions are reviewed for completeness, clarity, and owner
@@ -95,8 +86,8 @@ export default function AboutPage() {
             </div>
 
             <div className="col-md-6 col-lg-3">
-              <div className="bg-white border border-averon rounded-3 p-4 h-100 shadow-sm">
-                <Handshake size={24} className="text-averon-green mb-3" />
+              <div className="bg-white border border-averon rounded-2 p-4 h-100">
+                <Handshake size={22} className="text-averon-gold-dark mb-3" />
                 <h3 className="h5 font-serif text-averon-green mb-2">Single-Point Advisory</h3>
                 <p className="small text-averon-muted mb-0">
                   AVERON remains the central contact point for buyer enquiries, safeguarding seller privacy and
@@ -106,8 +97,8 @@ export default function AboutPage() {
             </div>
 
             <div className="col-md-6 col-lg-3">
-              <div className="bg-white border border-averon rounded-3 p-4 h-100 shadow-sm">
-                <Building2 size={24} className="text-averon-green mb-3" />
+              <div className="bg-white border border-averon rounded-2 p-4 h-100">
+                <Building2 size={22} className="text-averon-gold-dark mb-3" />
                 <h3 className="h5 font-serif text-averon-green mb-2">10 Asset Categories</h3>
                 <p className="small text-averon-muted mb-0">
                   Coverage spans agricultural land, plots, villas, cottages, houses, apartments, hotels, resorts,
@@ -117,8 +108,8 @@ export default function AboutPage() {
             </div>
 
             <div className="col-md-6 col-lg-3">
-              <div className="bg-white border border-averon rounded-3 p-4 h-100 shadow-sm">
-                <Compass size={24} className="text-averon-green mb-3" />
+              <div className="bg-white border border-averon rounded-2 p-4 h-100">
+                <Compass size={22} className="text-averon-gold-dark mb-3" />
                 <h3 className="h5 font-serif text-averon-green mb-2">Coordinated Inspections</h3>
                 <p className="small text-averon-muted mb-0">
                   Scheduled, accompanied property visits across {SITE_CONFIG.markets.join(', ')}.
@@ -131,7 +122,7 @@ export default function AboutPage() {
 
       <section className="py-5">
         <div className="container py-2">
-          <div className="bg-white border border-averon rounded-3 p-4 p-md-5 shadow-sm">
+          <div className="bg-white border border-averon rounded-2 p-4 p-md-5 shadow-sm">
             <div className="row align-items-center g-4">
               <div className="col-lg-8">
                 <span className="averon-eyebrow">Regional Coverage</span>
@@ -142,13 +133,14 @@ export default function AboutPage() {
                 </p>
                 <div className="d-flex flex-wrap gap-2">
                   {SITE_CONFIG.featuredLocations.map((loc) => (
-                    <span
+                    <Link
                       key={loc.slug}
-                      className="badge bg-averon-offwhite text-averon-green border border-averon px-3 py-2 fw-medium d-inline-flex align-items-center gap-1"
+                      href={`/locations/${loc.slug}`}
+                      className="averon-quick-pill"
                     >
-                      <MapPin size={13} />
+                      <MapPin size={12} className="text-averon-gold-dark" />
                       <span>{loc.name}</span>
-                    </span>
+                    </Link>
                   ))}
                 </div>
               </div>

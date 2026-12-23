@@ -151,19 +151,19 @@ export default function AdminDashboardShell() {
   }
 
   return (
-    <section className="py-4 py-md-5 bg-averon-ivory">
-      <div className="container-fluid px-3 px-lg-5">
-        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-averon">
+    <div className="bg-averon-ivory">
+      <section className="bg-averon-atelier py-4 border-bottom border-averon-gold">
+        <div className="container-fluid px-3 px-lg-5 d-flex flex-wrap justify-content-between align-items-center gap-3">
           <div>
-            <span className="averon-eyebrow d-inline-flex align-items-center gap-1">
-              <ShieldCheck size={14} /> AVERON Business Management Platform
+            <span className="averon-eyebrow averon-eyebrow-light d-inline-flex align-items-center gap-1">
+              <ShieldCheck size={13} /> AVERON Business Management Platform
             </span>
-            <h1 className="h2 font-serif text-averon-green mb-0">Admin Operations Console</h1>
+            <h1 className="h2 font-serif text-white mb-0">Admin Operations Console</h1>
           </div>
 
           <button
             type="button"
-            className="btn btn-averon-outline btn-sm d-inline-flex align-items-center gap-2"
+            className="btn btn-averon-outline-light btn-sm d-inline-flex align-items-center gap-2"
             onClick={() => {
               setNotice('');
               loadAll();
@@ -173,6 +173,10 @@ export default function AdminDashboardShell() {
             <span>Refresh Data</span>
           </button>
         </div>
+      </section>
+
+      <section className="py-4 py-md-5">
+        <div className="container-fluid px-3 px-lg-5">
 
         {/* Tab Strip */}
         <div className="d-flex flex-wrap gap-2 mb-4">
@@ -304,7 +308,8 @@ export default function AdminDashboardShell() {
             )}
           </>
         )}
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }

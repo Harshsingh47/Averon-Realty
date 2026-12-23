@@ -228,27 +228,30 @@ export default function PartnerPortalDashboard({ mode = 'owner' }) {
   const isAgent = mode === 'agent' || user.role === 'AGENT_BROKER';
 
   return (
-    <section className="py-5 bg-averon-ivory">
-      <div className="container">
-        {/* Header */}
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom border-averon">
+    <div className="bg-averon-ivory">
+      <section className="bg-averon-atelier py-4 border-bottom border-averon-gold">
+        <div className="container py-2 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
           <div>
-            <span className="averon-eyebrow">
+            <span className="averon-eyebrow averon-eyebrow-light">
               {isAgent ? 'Authorized Agent / Broker Portal' : 'Property Owner Portal'}
             </span>
-            <h1 className="averon-section-title mb-1">Welcome, {user.name}</h1>
-            <p className="small text-averon-muted mb-0">
+            <h1 className="h2 font-serif text-white mb-1">Welcome, {user.name}</h1>
+            <p className="small text-light text-opacity-80 mb-0">
               {isAgent
                 ? 'Submit property mandates, track verification statuses, view published listings, and manage your agency profile.'
                 : 'Submit properties for sale, track AVERON review progress, add photographs, and manage your published listings.'}
             </p>
           </div>
 
-          <Link href="/list-your-property" className="btn btn-averon-gold d-inline-flex align-items-center gap-2">
-            <PlusCircle size={16} />
+          <Link href="/list-your-property" className="btn btn-averon-gold d-inline-flex align-items-center gap-2 flex-shrink-0">
+            <PlusCircle size={15} />
             <span>Submit New Property</span>
           </Link>
         </div>
+      </section>
+
+      <section className="py-5">
+        <div className="container">
 
         {/* Agent Approval Status Banner */}
         {isAgent && agentProfile && (
@@ -782,7 +785,8 @@ export default function PartnerPortalDashboard({ mode = 'owner' }) {
             )}
           </>
         )}
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 }

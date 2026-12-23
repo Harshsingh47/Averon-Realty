@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, MapPin } from 'lucide-react';
+import EditorialHeader from '@/components/EditorialHeader';
 import PropertyExplorer from '@/components/PropertyExplorer';
 import { fetchPublicProperties } from '@/lib/api';
 import { SITE_CONFIG } from '@/lib/config';
@@ -83,26 +82,14 @@ export default async function LocationLandingPage({ params, searchParams }) {
 
   return (
     <div className="bg-averon-ivory">
-      <div className="bg-averon-atelier text-light py-5 border-bottom border-averon-gold">
-        <div className="container">
-          <Link
-            href="/buy-properties"
-            className="small text-averon-gold text-decoration-none d-inline-flex align-items-center gap-1 mb-2"
-          >
-            <ArrowLeft size={14} />
-            <span>All AVERON Markets</span>
-          </Link>
-          <div className="d-flex align-items-center gap-2 small text-light text-opacity-75 mb-2">
-            <MapPin size={14} className="text-averon-gold" />
-            <span className="text-uppercase" style={{ letterSpacing: '0.12em', fontSize: '0.72rem' }}>{loc.state}</span>
-          </div>
-          <h1 className="averon-section-title text-white mb-2">{seo.title}</h1>
-          <div className="averon-divider mb-3" />
-          <p className="text-light text-opacity-85 mb-0" style={{ maxWidth: '760px' }}>
-            {loc.description}
-          </p>
-        </div>
-      </div>
+      <EditorialHeader
+        eyebrow={loc.state}
+        title={seo.title}
+        subtitle={loc.description}
+        backHref="/buy-properties"
+        backLabel="All AVERON Markets"
+        maxWidth="780px"
+      />
 
       <PropertyExplorer
         initialProperties={data.items}

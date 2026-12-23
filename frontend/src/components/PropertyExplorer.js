@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Filter, Loader2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronDown, Filter, Loader2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import EditorialHeader from '@/components/EditorialHeader';
 import PropertyCard from '@/components/PropertyCard';
-import { AREA_UNITS, PROPERTY_CATEGORIES } from '@/data/properties';
+import { CATEGORY_GROUPS, AREA_UNITS, PROPERTY_CATEGORIES } from '@/data/properties';
 import { fetchPublicProperties } from '@/lib/api';
 
 const DISTRICTS = ['Solan', 'Shimla', 'Chandigarh', 'SAS Nagar (Mohali)', 'Panchkula'];
@@ -43,6 +45,7 @@ export default function PropertyExplorer({
   const [items, setItems] = useState(initialProperties);
   const [total, setTotal] = useState(initialTotal || initialProperties.length);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -113,23 +116,63 @@ export default function PropertyExplorer({
   return (
     <div className="bg-averon-ivory">
       {!compactHeader && (
-        <section className="bg-averon-atelier py-5 border-bottom border-averon-gold">
-          <div className="container py-2">
-            <span className="averon-eyebrow averon-eyebrow-light">AVERON Property Portfolio</span>
-            <h1 className="averon-section-title text-white mb-2">{pageTitle}</h1>
-            <div className="averon-divider mb-3" />
-            <p className="text-light text-opacity-85 mb-0" style={{ maxWidth: '720px' }}>
-              {pageSubtitle}
-            </p>
+        <EditorialHeader
+          eyebrow="AVERON Property Portfolio"
+          title={pageTitle}
+          subtitle={pageSubtitle}
+        />
+      )}
+
+      {!lockedGroup && !compactHeader && (
+        <div id="categories" className="bg-white border-bottom border-averon py-3">
+          <div className="container d-flex flex-wrap align-items-center gap-2">
+            <span
+              className="text-uppercase text-averon-muted fw-semibold me-1"
+              style={{ fontSize: '0.68rem', letterSpacing: '0.14em' }}
+            >
+              Asset Classes:
+            </span>
+            <Link href="/buy-properties" className="averon-quick-pill">
+              All Properties
+            </Link>
+            {CATEGORY_GROUPS.map((grp) => (
+              <Link key={grp.slug} href={grp.route} className="averon-quick-pill">
+                {grp.title}
+              </Link>
+            ))}
           </div>
-        </section>
+        </div>
       )}
 
       <section className="py-5">
         <div className="container">
+          <div className="d-lg-none mb-3">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen((prev) => !prev)}
+              className="btn btn-averon-outline w-100 d-flex justify-content-between align-items-center"
+              aria-expanded={mobileFiltersOpen}
+            >
+              <span className="d-inline-flex align-items-center gap-2">
+                <Filter size={15} />
+                <span>Filter &amp; Refine Properties</span>
+              </span>
+              <ChevronDown
+                size={16}
+                style={{
+                  transform: mobileFiltersOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease',
+                }}
+              />
+            </button>
+          </div>
+
           <div className="row g-4">
-            <aside className="col-lg-3">
-              <div className="bg-white border border-averon rounded-3 p-4 shadow-sm averon-sticky-sidebar" style={{ borderTop: '2px solid var(--averon-gold)' }}>
+            <aside className={`col-lg-3 ${mobileFiltersOpen ? 'd-block' : 'd-none d-lg-block'}`}>
+              <div
+                className="bg-white border border-averon rounded-2 p-4 shadow-sm averon-sticky-sidebar"
+                style={{ borderTop: '2px solid var(--averon-gold)' }}
+              >
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <h2 className="h5 font-serif fw-semibold mb-0 d-inline-flex align-items-center gap-2">
                   <Filter size={17} className="text-averon-green" />

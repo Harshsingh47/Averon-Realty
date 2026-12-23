@@ -52,7 +52,7 @@ export const SITE_CONFIG = {
       name: 'Panchkula',
       state: 'Haryana',
       slug: 'panchkula',
-      image: '/images/cottage-chail.jpg',
+      image: '/images/panchkula-foothills.jpg',
       subtitle: 'Foothill Residences & Plots',
       description: 'Tranquil Shivalik foothill sectors offering spacious independent houses, plots, and commercial avenues.',
     },
