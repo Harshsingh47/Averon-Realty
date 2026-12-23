@@ -14,8 +14,8 @@ import {
   PlusCircle,
   X,
 } from 'lucide-react';
-import { getDashboardPathForRole, useAuth } from '@/components/AuthProvider';
 import AveronBrand from '@/components/AveronBrand';
+import { getDashboardPathForRole, useAuth } from '@/components/AuthProvider';
 
 const CATEGORY_LINKS = [
   { label: 'Land and Plots', href: '/land-and-plots' },
@@ -83,19 +83,19 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Compact Navbar */}
-      <nav className="py-2" aria-label="AVERON Primary Navigation">
-        <div className="container d-flex align-items-center justify-content-between gap-3">
+      {/* Main Single-Row Architectural Navbar */}
+      <nav className="averon-main-nav" aria-label="AVERON Primary Navigation">
+        <div className="container d-flex align-items-center justify-content-between gap-2 gap-xxl-4">
           <Link
-            className="d-inline-flex align-items-center py-1 flex-shrink-0 text-decoration-none"
+            className="d-inline-flex align-items-center flex-shrink-0 text-decoration-none"
             href="/"
             onClick={() => setMobileOpen(false)}
           >
             <AveronBrand variant={isHomeTop ? 'light' : 'dark'} size="md" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="d-none d-xl-flex align-items-center gap-1">
+          {/* Desktop Navigation Links — Strictly Single-Line */}
+          <div className="d-none d-xl-flex align-items-center justify-content-center gap-1 flex-nowrap">
             <Link
               className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
                 isActive('/') ? 'is-active' : ''
@@ -114,7 +114,7 @@ export default function Navbar() {
               Buy Properties
             </Link>
 
-            <div className="position-relative" ref={dropdownRef}>
+            <div className="position-relative flex-shrink-0" ref={dropdownRef}>
               <button
                 type="button"
                 className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
@@ -126,7 +126,8 @@ export default function Navbar() {
               >
                 <span>Property Categories</span>
                 <ChevronDown
-                  size={14}
+                  size={13}
+                  className="flex-shrink-0"
                   style={{
                     transform: catOpen ? 'rotate(180deg)' : 'rotate(0deg)',
                     transition: 'transform 0.2s ease',
@@ -195,15 +196,13 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Action Buttons */}
-          <div className="d-none d-xl-flex align-items-center gap-2">
+          {/* Desktop Action Cluster — Compact Hairline Auth + Refined Gold CTA */}
+          <div className="d-none d-xl-flex align-items-center gap-2 flex-shrink-0 flex-nowrap">
             {user ? (
               <>
                 <Link
                   href={getDashboardPathForRole(user.role)}
-                  className={`btn btn-averon-secondary-ghost d-inline-flex align-items-center gap-1 ${
-                    isHomeTop ? 'text-light' : 'text-averon-green'
-                  }`}
+                  className={`averon-nav-ghost ${isHomeTop ? 'is-light' : 'is-dark'}`}
                 >
                   <LayoutDashboard size={14} />
                   <span>{user.name.split(' ')[0]} · Portal</span>
@@ -211,9 +210,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className={`btn btn-averon-secondary-ghost d-inline-flex align-items-center gap-1 ${
-                    isHomeTop ? 'text-light' : 'text-averon-muted'
-                  }`}
+                  className={`averon-nav-ghost ${isHomeTop ? 'is-light' : 'is-dark'}`}
                 >
                   <LogOut size={14} />
                   <span>Logout</span>
@@ -222,19 +219,14 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className={`btn btn-averon-secondary-ghost d-inline-flex align-items-center gap-1 ${
-                  isHomeTop ? 'text-light' : 'text-averon-green'
-                }`}
+                className={`averon-nav-ghost ${isHomeTop ? 'is-light' : 'is-dark'}`}
               >
                 <LogIn size={14} />
                 <span>Login / Register</span>
               </Link>
             )}
 
-            <Link
-              href="/list-your-property"
-              className="btn btn-averon-gold btn-sm d-inline-flex align-items-center gap-1 px-3 py-2"
-            >
+            <Link href="/list-your-property" className="averon-nav-cta">
               <PlusCircle size={14} />
               <span>List Your Property</span>
             </Link>
@@ -282,7 +274,10 @@ export default function Navbar() {
                   Buy Properties
                 </Link>
 
-                <div className="px-3 pt-2 pb-1 text-uppercase text-averon-gold-dark fw-semibold" style={{ fontSize: '0.68rem', letterSpacing: '0.16em' }}>
+                <div
+                  className="px-3 pt-2 pb-1 text-uppercase text-averon-gold-dark fw-semibold"
+                  style={{ fontSize: '0.68rem', letterSpacing: '0.16em' }}
+                >
                   Property Categories
                 </div>
                 {CATEGORY_LINKS.map((item) => (

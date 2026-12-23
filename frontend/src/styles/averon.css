@@ -379,24 +379,30 @@ button:disabled,
 .averon-topbar {
   background-color: var(--averon-green-dark);
   border-bottom: 1px solid rgba(195, 165, 104, 0.18);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
-  height: 28px;
+  height: 26px;
   display: flex;
   align-items: center;
+}
+
+.averon-main-nav {
+  padding: 0.62rem 0;
 }
 
 .averon-nav-link {
   position: relative;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 0.83rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  padding: 0.45rem 0.82rem;
+  letter-spacing: 0.015em;
+  padding: 0.45rem 0.68rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.32rem;
   transition: color 0.22s ease;
   background: transparent;
   border: 0;
@@ -423,8 +429,8 @@ button:disabled,
 .averon-nav-link::after {
   content: '';
   position: absolute;
-  left: 0.82rem;
-  right: 0.82rem;
+  left: 0.68rem;
+  right: 0.68rem;
   bottom: 0.15rem;
   height: 1.5px;
   background-color: var(--averon-gold);
@@ -436,6 +442,70 @@ button:disabled,
 .averon-nav-link:hover::after,
 .averon-nav-link.is-active::after {
   transform: scaleX(1);
+}
+
+.averon-nav-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.88rem;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  text-decoration: none;
+  background: transparent;
+  transition: all 0.22s ease;
+}
+
+.averon-nav-ghost.is-dark {
+  color: var(--averon-green);
+  border: 1px solid var(--averon-warm-grey);
+}
+
+.averon-nav-ghost.is-dark:hover {
+  border-color: var(--averon-green);
+  background-color: rgba(16, 43, 36, 0.04);
+}
+
+.averon-nav-ghost.is-light {
+  color: var(--averon-ivory);
+  border: 1px solid rgba(195, 165, 104, 0.4);
+}
+
+.averon-nav-ghost.is-light:hover {
+  border-color: var(--averon-gold);
+  background-color: rgba(195, 165, 104, 0.14);
+}
+
+.averon-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 36px;
+  padding: 0 1.08rem;
+  border-radius: var(--radius-btn);
+  background-color: var(--averon-gold);
+  border: 1px solid var(--averon-gold);
+  color: var(--averon-green-dark);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.averon-nav-cta:hover {
+  background-color: var(--averon-gold-light);
+  border-color: var(--averon-gold-light);
+  color: var(--averon-green-dark);
+  transform: translateY(-1px);
 }
 
 .averon-dropdown-panel {

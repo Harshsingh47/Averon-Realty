@@ -5,15 +5,15 @@ export default function AveronBrand({
   className = '',
 }) {
   const emblemSizes = {
-    sm: 40,
-    md: 44,
-    lg: 64,
+    sm: 38,
+    md: 42,
+    lg: 60,
   };
-  const dim = emblemSizes[size] || 44;
+  const dim = emblemSizes[size] || 42;
   const isLight = variant === 'light';
 
   return (
-    <span className={`d-inline-flex align-items-center gap-2 gap-sm-3 ${className}`}>
+    <span className={`d-inline-flex align-items-center flex-nowrap ${className}`} style={{ gap: size === 'lg' ? '0.85rem' : '0.68rem' }}>
       <img
         src="/images/averon-emblem.png"
         alt="AVERON Property Consultants Emblem"
@@ -27,11 +27,11 @@ export default function AveronBrand({
         }}
       />
       {showWordmark && (
-        <span className="d-flex flex-column lh-1 text-start">
+        <span className="d-flex flex-column lh-1 text-start text-nowrap">
           <span
             className="font-serif fw-semibold"
             style={{
-              fontSize: size === 'lg' ? '1.55rem' : '1.28rem',
+              fontSize: size === 'lg' ? '1.5rem' : '1.22rem',
               letterSpacing: '0.2em',
               color: isLight ? 'var(--averon-ivory)' : 'var(--averon-green)',
             }}
@@ -39,10 +39,11 @@ export default function AveronBrand({
             AVERON
           </span>
           <span
-            className="font-sans fw-semibold text-uppercase mt-1"
+            className="font-sans fw-semibold text-uppercase"
             style={{
-              fontSize: size === 'lg' ? '0.62rem' : '0.56rem',
+              fontSize: size === 'lg' ? '0.6rem' : '0.52rem',
               letterSpacing: '0.22em',
+              marginTop: '3px',
               color: isLight ? 'var(--averon-gold)' : 'var(--averon-gold-muted)',
             }}
           >
