@@ -5,11 +5,5 @@
     "src/app.js": {
       "maxDuration": 30
     }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/src/app.js"
-    }
-  ]
+  }
 }
