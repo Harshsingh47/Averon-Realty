@@ -7,7 +7,7 @@ import { Building2, IndianRupee, MapPin, Maximize2, Search } from 'lucide-react'
 import { PROPERTY_CATEGORIES } from '@/data/properties';
 
 const PRICE_PRESETS = [
-  { label: 'Any Min Price', value: '' },
+  { label: 'Any Min', value: '' },
   { label: '₹50 Lakh', value: '5000000' },
   { label: '₹1 Crore', value: '10000000' },
   { label: '₹2 Crore', value: '20000000' },
@@ -15,7 +15,7 @@ const PRICE_PRESETS = [
 ];
 
 const MAX_PRICE_PRESETS = [
-  { label: 'Any Max Price', value: '' },
+  { label: 'Any Max', value: '' },
   { label: '₹1 Crore', value: '10000000' },
   { label: '₹2.5 Crore', value: '25000000' },
   { label: '₹5 Crore', value: '50000000' },
@@ -51,10 +51,124 @@ export default function PropertySearchBar({ variant = 'hero' }) {
     router.push(`/buy-properties?${params.toString()}`);
   };
 
+  if (variant === 'hero') {
+    return (
+      <div className="averon-hero-search-dock">
+        <form
+          onSubmit={handleSubmit}
+          className="averon-hero-glass-bar"
+          aria-label="Search AVERON properties"
+        >
+          <div className="averon-glass-fields">
+            <div className="averon-glass-field">
+              <label htmlFor="search-loc-hero" className="averon-glass-label">
+                Location
+              </label>
+              <input
+                id="search-loc-hero"
+                type="text"
+                className="averon-glass-input"
+                placeholder="Solan, Kasauli, Shimla..."
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+              />
+            </div>
+
+            <div className="averon-glass-field">
+              <label htmlFor="search-cat-hero" className="averon-glass-label">
+                Property Type
+              </label>
+              <select
+                id="search-cat-hero"
+                className="averon-glass-select"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">All Categories</option>
+                {PROPERTY_CATEGORIES.map((cat) => (
+                  <option key={cat.slug} value={cat.name}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="averon-glass-field">
+              <label htmlFor="search-min-hero" className="averon-glass-label">
+                Min Price
+              </label>
+              <select
+                id="search-min-hero"
+                className="averon-glass-select"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+              >
+                {PRICE_PRESETS.map((p) => (
+                  <option key={p.label} value={p.value}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="averon-glass-field">
+              <label htmlFor="search-max-hero" className="averon-glass-label">
+                Max Price
+              </label>
+              <select
+                id="search-max-hero"
+                className="averon-glass-select"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+              >
+                {MAX_PRICE_PRESETS.map((p) => (
+                  <option key={p.label} value={p.value}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="averon-glass-field averon-glass-field-last">
+              <label htmlFor="search-area-hero" className="averon-glass-label">
+                Min Area (Sq Ft)
+              </label>
+              <input
+                id="search-area-hero"
+                type="number"
+                min="0"
+                className="averon-glass-input"
+                placeholder="e.g. 2500"
+                value={minArea}
+                onChange={(e) => setMinArea(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <button type="submit" className="averon-glass-search-btn">
+            <Search size={15} />
+            <span>Search</span>
+          </button>
+        </form>
+
+        <div className="averon-hero-suggestions">
+          <span className="averon-hero-suggest-label">Curated Markets:</span>
+          <div className="d-flex flex-wrap justify-content-center gap-2">
+            {QUICK_DISCOVERY_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} className="averon-hero-chip">
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <form
       onSubmit={handleSubmit}
-      className={variant === 'hero' ? 'averon-search-panel p-4 p-lg-4' : 'bg-white border border-averon rounded-2 p-4 shadow-sm'}
+      className="bg-white border border-averon rounded-2 p-4 shadow-sm"
       aria-label="Search AVERON properties"
     >
       <div className="row g-3 align-items-end">

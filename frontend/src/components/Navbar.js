@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRight,
   Building2,
   ChevronDown,
   LayoutDashboard,
@@ -35,7 +36,8 @@ export default function Navbar() {
   const [catOpen, setCatOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isHomeTop = pathname === '/' && !scrolled && !mobileOpen;
+  const isHomeRoute = pathname === '/';
+  const isHomeTop = isHomeRoute && !scrolled && !mobileOpen;
 
   useEffect(() => {
     const onScroll = () => {
@@ -68,184 +70,197 @@ export default function Navbar() {
   return (
     <header
       className={`averon-header-wrap ${
+        isHomeRoute ? 'averon-header-fixed' : ''
+      } ${
         isHomeTop ? 'averon-header-hero' : 'averon-header-ivory'
       } ${scrolled ? 'averon-header-scrolled' : ''}`}
     >
-      {/* Compact Editorial Announcement Strip */}
-      <div className="d-none d-lg-flex averon-topbar">
-        <div className="container d-flex justify-content-between align-items-center text-light text-opacity-85">
-          <span>
-            Exclusive Property Buying &amp; Selling Consultancy &nbsp;·&nbsp; Himachal Pradesh · Chandigarh · Mohali · Panchkula
-          </span>
-          <span className="text-averon-gold fw-medium">
-            Centralised Advisory &amp; Reviewed Mandates
-          </span>
+      {/* Compact Editorial Announcement Strip (inner pages only so hero opens full-bleed) */}
+      {!isHomeRoute && (
+        <div className="d-none d-lg-flex averon-topbar">
+          <div className="container d-flex justify-content-between align-items-center text-light text-opacity-85">
+            <span>
+              Exclusive Property Buying &amp; Selling Consultancy &nbsp;·&nbsp; Himachal Pradesh · Chandigarh · Mohali · Panchkula
+            </span>
+            <span className="text-averon-gold fw-medium">
+              Centralised Advisory &amp; Reviewed Mandates
+            </span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Single-Row Architectural Navbar */}
-      <nav className="averon-main-nav" aria-label="AVERON Primary Navigation">
-        <div className="container d-flex align-items-center justify-content-between gap-2 gap-xxl-4">
-          <Link
-            className="d-inline-flex align-items-center flex-shrink-0 text-decoration-none"
-            href="/"
-            onClick={() => setMobileOpen(false)}
+      <nav
+        className={`averon-main-nav ${isHomeTop ? 'averon-nav-over-hero' : ''}`}
+        aria-label="AVERON Primary Navigation"
+      >
+        <div className="container">
+          <div
+            className={`d-flex align-items-center justify-content-between gap-2 gap-xxl-4 ${
+              isHomeTop ? 'averon-nav-glass-pill' : ''
+            }`}
           >
-            <AveronBrand variant={isHomeTop ? 'light' : 'dark'} size="md" />
-          </Link>
-
-          {/* Desktop Navigation Links — Strictly Single-Line */}
-          <div className="d-none d-xl-flex align-items-center justify-content-center gap-1 flex-nowrap">
             <Link
-              className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
-                isActive('/') ? 'is-active' : ''
-              }`}
+              className="d-inline-flex align-items-center flex-shrink-0 text-decoration-none"
               href="/"
+              onClick={() => setMobileOpen(false)}
             >
-              Home
+              <AveronBrand variant={isHomeTop ? 'light' : 'dark'} size="md" />
             </Link>
 
-            <Link
-              className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
-                isActive('/buy-properties') ? 'is-active' : ''
-              }`}
-              href="/buy-properties"
-            >
-              Buy Properties
-            </Link>
-
-            <div className="position-relative flex-shrink-0" ref={dropdownRef}>
-              <button
-                type="button"
+            {/* Desktop Navigation Links — Strictly Single-Line */}
+            <div className="d-none d-xl-flex align-items-center justify-content-center gap-1 flex-nowrap">
+              <Link
                 className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
-                  isCategoryRoute ? 'is-active' : ''
+                  isActive('/') ? 'is-active' : ''
                 }`}
-                onClick={() => setCatOpen((prev) => !prev)}
-                aria-expanded={catOpen}
-                aria-haspopup="true"
+                href="/"
               >
-                <span>Property Categories</span>
-                <ChevronDown
-                  size={13}
-                  className="flex-shrink-0"
-                  style={{
-                    transform: catOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.2s ease',
-                  }}
-                />
-              </button>
+                Home
+              </Link>
 
-              <AnimatePresence>
-                {catOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.18 }}
-                    className="averon-dropdown-panel"
-                  >
-                    {CATEGORY_LINKS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setCatOpen(false)}
-                        className="averon-dropdown-link"
-                      >
-                        <Building2 size={14} className="text-averon-gold-dark flex-shrink-0" />
-                        <span>{item.label}</span>
-                      </Link>
-                    ))}
-                    <div className="border-top border-averon my-1" />
-                    <Link
-                      href="/buy-properties"
-                      onClick={() => setCatOpen(false)}
-                      className="averon-dropdown-link fw-semibold text-averon-green"
-                    >
-                      Browse All 10 Categories
-                    </Link>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+              <Link
+                className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
+                  isActive('/buy-properties') ? 'is-active' : ''
+                }`}
+                href="/buy-properties"
+              >
+                Buy Properties
+              </Link>
 
-            <Link
-              className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
-                isActive('/list-your-property') ? 'is-active' : ''
-              }`}
-              href="/list-your-property"
-            >
-              List Your Property
-            </Link>
-
-            <Link
-              className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
-                isActive('/about') ? 'is-active' : ''
-              }`}
-              href="/about"
-            >
-              About Us
-            </Link>
-
-            <Link
-              className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
-                isActive('/contact') ? 'is-active' : ''
-              }`}
-              href="/contact"
-            >
-              Contact
-            </Link>
-          </div>
-
-          {/* Desktop Action Cluster — Compact Hairline Auth + Refined Gold CTA */}
-          <div className="d-none d-xl-flex align-items-center gap-2 flex-shrink-0 flex-nowrap">
-            {user ? (
-              <>
-                <Link
-                  href={getDashboardPathForRole(user.role)}
-                  className={`averon-nav-ghost ${isHomeTop ? 'is-light' : 'is-dark'}`}
-                >
-                  <LayoutDashboard size={14} />
-                  <span>{user.name.split(' ')[0]} · Portal</span>
-                </Link>
+              <div className="position-relative flex-shrink-0" ref={dropdownRef}>
                 <button
                   type="button"
-                  onClick={handleLogout}
-                  className={`averon-nav-ghost ${isHomeTop ? 'is-light' : 'is-dark'}`}
+                  className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
+                    isCategoryRoute ? 'is-active' : ''
+                  }`}
+                  onClick={() => setCatOpen((prev) => !prev)}
+                  aria-expanded={catOpen}
+                  aria-haspopup="true"
                 >
-                  <LogOut size={14} />
-                  <span>Logout</span>
+                  <span>Property Categories</span>
+                  <ChevronDown
+                    size={13}
+                    className="flex-shrink-0"
+                    style={{
+                      transform: catOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 0.2s ease',
+                    }}
+                  />
                 </button>
-              </>
-            ) : (
+
+                <AnimatePresence>
+                  {catOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                      transition={{ duration: 0.18 }}
+                      className="averon-dropdown-panel"
+                    >
+                      {CATEGORY_LINKS.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setCatOpen(false)}
+                          className="averon-dropdown-link"
+                        >
+                          <Building2 size={14} className="text-averon-gold-dark flex-shrink-0" />
+                          <span>{item.label}</span>
+                        </Link>
+                      ))}
+                      <div className="border-top border-averon my-1" />
+                      <Link
+                        href="/buy-properties"
+                        onClick={() => setCatOpen(false)}
+                        className="averon-dropdown-link fw-semibold text-averon-green"
+                      >
+                        Browse All 10 Categories
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
               <Link
-                href="/login"
-                className={`averon-nav-ghost ${isHomeTop ? 'is-light' : 'is-dark'}`}
+                className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
+                  isActive('/list-your-property') ? 'is-active' : ''
+                }`}
+                href="/list-your-property"
               >
-                <LogIn size={14} />
-                <span>Login / Register</span>
+                List Your Property
               </Link>
-            )}
 
-            <Link href="/list-your-property" className="averon-nav-cta">
-              <PlusCircle size={14} />
-              <span>List Your Property</span>
-            </Link>
+              <Link
+                className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
+                  isActive('/about') ? 'is-active' : ''
+                }`}
+                href="/about"
+              >
+                About Us
+              </Link>
+
+              <Link
+                className={`averon-nav-link ${isHomeTop ? 'averon-nav-link-light' : 'averon-nav-link-dark'} ${
+                  isActive('/contact') ? 'is-active' : ''
+                }`}
+                href="/contact"
+              >
+                Contact
+              </Link>
+            </div>
+
+            {/* Desktop Action Cluster — Compact Hairline Auth + Refined Gold CTA */}
+            <div className="d-none d-xl-flex align-items-center gap-2 flex-shrink-0 flex-nowrap">
+              {user ? (
+                <>
+                  <Link
+                    href={getDashboardPathForRole(user.role)}
+                    className={`averon-nav-ghost ${isHomeTop ? 'is-light is-pill' : 'is-dark'}`}
+                  >
+                    <LayoutDashboard size={14} />
+                    <span>{user.name.split(' ')[0]} · Portal</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className={`averon-nav-ghost ${isHomeTop ? 'is-light is-pill' : 'is-dark'}`}
+                  >
+                    <LogOut size={14} />
+                    <span>Logout</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className={`averon-nav-ghost ${isHomeTop ? 'is-light is-pill' : 'is-dark'}`}
+                >
+                  <LogIn size={14} />
+                  <span>Login / Register</span>
+                </Link>
+              )}
+
+              <Link href="/list-your-property" className={`averon-nav-cta ${isHomeTop ? 'is-pill' : ''}`}>
+                <span>List Your Property</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              className={`d-xl-none btn p-2 border ${
+                isHomeTop
+                  ? 'rounded-pill text-light border-light border-opacity-25 px-3'
+                  : 'rounded-1 text-averon-green border-averon'
+              }`}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            className={`d-xl-none btn p-2 rounded-1 border ${
-              isHomeTop
-                ? 'text-light border-light border-opacity-25'
-                : 'text-averon-green border-averon'
-            }`}
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
 
         {/* Smooth Mobile Navigation Drawer */}

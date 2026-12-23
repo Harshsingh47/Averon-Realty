@@ -137,92 +137,77 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
 
-      {/* SECTION 1: CINEMATIC HERO */}
+      {/* SECTION 1: CINEMATIC HERO WITH DOCKED GLASS SEARCH */}
       <section className="averon-hero-section">
         <div className="averon-hero-bg" aria-hidden="true" />
         <div className="averon-hero-overlay" aria-hidden="true" />
 
-        <div className="container position-relative" style={{ zIndex: 2 }}>
-          <div className="row align-items-center g-4 g-xl-5">
-            <div className="col-lg-8">
-              <SubtleEntrance delay={0.05} y={10}>
-                <span className="averon-eyebrow averon-eyebrow-light">
-                  Himachal Pradesh · Chandigarh · Mohali · Panchkula
+        <div className="container position-relative averon-hero-inner" style={{ zIndex: 2 }}>
+          <div className="averon-hero-copy-wrap">
+            <SubtleEntrance delay={0.04} y={8}>
+              <span className="averon-eyebrow averon-eyebrow-light">
+                Himachal Pradesh · Chandigarh · Mohali · Panchkula
+              </span>
+            </SubtleEntrance>
+
+            <SubtleEntrance delay={0.1} y={14}>
+              <h1 className="averon-hero-title mb-3">
+                Find the Right Property.
+                <span className="averon-hero-title-accent">Make the Right Move.</span>
+              </h1>
+            </SubtleEntrance>
+
+            <SubtleEntrance delay={0.18} y={12}>
+              <p className="averon-hero-lead mb-4">
+                Discover land, villas, hotels, resorts and commercial properties with AVERON Property Consultants.
+              </p>
+            </SubtleEntrance>
+
+            <SubtleEntrance delay={0.24} y={10}>
+              <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
+                <Link
+                  href="/buy-properties"
+                  className="btn btn-averon-gold rounded-pill d-inline-flex align-items-center gap-2 averon-arrow-shift px-4"
+                >
+                  <span>Buy Property</span>
+                  <ArrowRight size={15} />
+                </Link>
+                <Link
+                  href="/list-your-property"
+                  className="btn btn-averon-outline-light rounded-pill d-inline-flex align-items-center gap-2 px-4"
+                >
+                  <PlusCircle size={15} />
+                  <span>List Your Property</span>
+                </Link>
+              </div>
+            </SubtleEntrance>
+
+            <SubtleEntrance delay={0.3} y={8}>
+              <div className="averon-hero-trust-row">
+                <span className="averon-hero-trust-item">
+                  <ShieldCheck size={14} className="text-averon-gold flex-shrink-0" />
+                  <span>Reviewed Mandates Only</span>
                 </span>
-              </SubtleEntrance>
-
-              <SubtleEntrance delay={0.12} y={16}>
-                <h1 className="averon-hero-title mb-3">
-                  Find the Right Property.
-                  <span className="averon-hero-title-accent">Make the Right Move.</span>
-                </h1>
-              </SubtleEntrance>
-
-              <SubtleEntrance delay={0.2} y={14}>
-                <p className="lead text-light text-opacity-90 mb-4" style={{ maxWidth: '580px', fontSize: '1.08rem' }}>
-                  Discover land, villas, hotels, resorts and commercial properties with AVERON Property Consultants.
-                </p>
-              </SubtleEntrance>
-
-              <SubtleEntrance delay={0.28} y={12}>
-                <div className="d-flex flex-wrap gap-3">
-                  <Link
-                    href="/buy-properties"
-                    className="btn btn-averon-gold d-inline-flex align-items-center gap-2 averon-arrow-shift"
-                  >
-                    <span>Buy Property</span>
-                    <ArrowRight size={15} />
-                  </Link>
-                  <Link
-                    href="/list-your-property"
-                    className="btn btn-averon-outline-light d-inline-flex align-items-center gap-2"
-                  >
-                    <PlusCircle size={15} />
-                    <span>List Your Property</span>
-                  </Link>
-                </div>
-              </SubtleEntrance>
-            </div>
-
-            <div className="col-lg-4">
-              <SubtleEntrance delay={0.32} y={14}>
-                <div className="averon-hero-mandate-card p-4 text-light">
-                  <div className="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-light border-opacity-15">
-                    <span
-                      className="text-uppercase text-averon-gold fw-semibold"
-                      style={{ fontSize: '0.68rem', letterSpacing: '0.18em' }}
-                    >
-                      Consultancy Mandate
-                    </span>
-                    <ShieldCheck size={17} className="text-averon-gold" />
-                  </div>
-                  <ul className="list-unstyled d-flex flex-column gap-3 mb-0 small text-light text-opacity-85">
-                    <li className="d-flex gap-2 align-items-start">
-                      <CheckCircle2 size={15} className="text-averon-gold flex-shrink-0 mt-1" />
-                      <span>Exclusively focused on property acquisitions and sales.</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-start">
-                      <CheckCircle2 size={15} className="text-averon-gold flex-shrink-0 mt-1" />
-                      <span>Every external submission passes AVERON review prior to publication.</span>
-                    </li>
-                    <li className="d-flex gap-2 align-items-start">
-                      <CheckCircle2 size={15} className="text-averon-gold flex-shrink-0 mt-1" />
-                      <span>Private owner contacts stay protected with single-point advisor coordination.</span>
-                    </li>
-                  </ul>
-                </div>
-              </SubtleEntrance>
-            </div>
+                <span className="averon-hero-trust-item">
+                  <CheckCircle2 size={14} className="text-averon-gold flex-shrink-0" />
+                  <span>Protected Private Contacts</span>
+                </span>
+                <span className="averon-hero-trust-item">
+                  <CheckCircle2 size={14} className="text-averon-gold flex-shrink-0" />
+                  <span>Buying &amp; Selling Exclusively</span>
+                </span>
+              </div>
+            </SubtleEntrance>
           </div>
+
+          {/* SECTION 2: CENTERED FLOATING GLASS SEARCH & CURATED CHIPS */}
+          <SubtleEntrance delay={0.34} y={14}>
+            <div id="property-search" className="w-100">
+              <PropertySearchBar variant="hero" />
+            </div>
+          </SubtleEntrance>
         </div>
       </section>
-
-      {/* SECTION 2: OVERLAPPING IVORY PROPERTY SEARCH PANEL */}
-      <div id="property-search" className="averon-search-overlap-wrap pb-4">
-        <div className="container">
-          <PropertySearchBar variant="hero" />
-        </div>
-      </div>
 
       {/* SECTION 3: FEATURED PROPERTIES */}
       <section className="py-5 bg-averon-ivory">
