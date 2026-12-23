@@ -508,6 +508,26 @@ button:disabled,
   transform: translateY(-1px);
 }
 
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .averon-nav-link {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.48rem;
+  }
+  .averon-nav-link::after {
+    left: 0.48rem;
+    right: 0.48rem;
+  }
+  .averon-nav-ghost {
+    padding: 0 0.68rem;
+    font-size: 0.75rem;
+  }
+  .averon-nav-cta {
+    padding: 0 0.85rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+}
+
 .averon-dropdown-panel {
   position: absolute;
   top: calc(100% + 8px);
