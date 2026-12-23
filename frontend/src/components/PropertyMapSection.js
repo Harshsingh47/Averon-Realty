@@ -39,7 +39,10 @@ export default function PropertyMapSection({ property, whatsappUrl }) {
       </p>
 
       {hasPublicCoords ? (
-        <div className="rounded-2 overflow-hidden border border-averon mb-3" style={{ height: '280px' }}>
+        <div
+          className="rounded-2 overflow-hidden border border-averon mb-3 position-relative"
+          style={{ height: '280px', zIndex: 1, isolation: 'isolate' }}
+        >
           <iframe
             title={`Approximate map for ${property.title}`}
             src={googleEmbedUrl || osmUrl}

@@ -9,7 +9,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="bg-averon-dark text-light pt-5 pb-4 mt-auto"
+      className="bg-averon-dark text-light pt-5 mt-auto averon-footer-safe"
       style={{ borderTop: '1.5px solid rgba(195, 165, 104, 0.45)' }}
     >
       <div className="container pt-3">
