@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import AveronBrand from '@/components/AveronBrand';
 import { getDashboardPathForRole, useAuth } from '@/components/AuthProvider';
 import { SubtleEntrance } from '@/components/MotionPrimitives';
 import { loginUser } from '@/lib/api';
@@ -38,7 +39,9 @@ export default function LoginClient() {
           <div className="row g-0 border border-averon rounded-2 overflow-hidden bg-white shadow-sm mx-auto" style={{ maxWidth: '940px' }}>
             <div className="col-lg-5 bg-averon-atelier p-4 p-md-5 d-flex flex-column justify-content-between text-light">
               <div>
-                <img src="/images/averon-logo-light.svg" alt="AVERON" height={40} className="mb-4" style={{ width: 'auto' }} />
+                <div className="mb-4">
+                  <AveronBrand variant="light" size="lg" />
+                </div>
                 <span className="averon-eyebrow averon-eyebrow-light">Consultancy Portal Access</span>
                 <h1 className="h2 font-serif text-white mb-3">
                   Confidential Property &amp; Mandate Management

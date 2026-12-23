@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Loader2, UserPlus } from 'lucide-react';
+import AveronBrand from '@/components/AveronBrand';
 import { getDashboardPathForRole, useAuth } from '@/components/AuthProvider';
 import { SubtleEntrance } from '@/components/MotionPrimitives';
 import { registerUser } from '@/lib/api';
@@ -54,7 +55,9 @@ export default function RegisterClient() {
             style={{ maxWidth: '620px', borderTop: '2px solid var(--averon-gold)' }}
           >
             <div className="text-center mb-4">
-              <img src="/images/averon-mark.svg" alt="AVERON" width={46} height={46} className="mb-3" />
+              <div className="mb-3">
+                <AveronBrand size="lg" showWordmark={false} />
+              </div>
               <div>
                 <span className="averon-eyebrow">Partner &amp; Owner Onboarding</span>
               </div>

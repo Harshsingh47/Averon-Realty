@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { getDashboardPathForRole, useAuth } from '@/components/AuthProvider';
+import AveronBrand from '@/components/AveronBrand';
 
 const CATEGORY_LINKS = [
   { label: 'Land and Plots', href: '/land-and-plots' },
@@ -90,12 +91,7 @@ export default function Navbar() {
             href="/"
             onClick={() => setMobileOpen(false)}
           >
-            <img
-              src={isHomeTop ? '/images/averon-logo-light.svg' : '/images/averon-logo.svg'}
-              alt="AVERON Property Consultants"
-              height={38}
-              style={{ width: 'auto' }}
-            />
+            <AveronBrand variant={isHomeTop ? 'light' : 'dark'} size="md" />
           </Link>
 
           {/* Desktop Navigation */}

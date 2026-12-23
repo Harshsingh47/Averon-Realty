@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Mail, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
+import AveronBrand from '@/components/AveronBrand';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/config';
 
 export default function Footer() {
@@ -16,13 +17,8 @@ export default function Footer() {
         <div className="row g-4 g-lg-5 pb-5 border-bottom border-light border-opacity-10">
           {/* Column 1: Brand & Consultancy Mandate */}
           <div className="col-lg-4 pe-lg-4">
-            <Link href="/" className="d-inline-block mb-3">
-              <img
-                src="/images/averon-logo-light.svg"
-                alt="AVERON Property Consultants"
-                height={42}
-                style={{ width: 'auto' }}
-              />
+            <Link href="/" className="d-inline-block mb-3 text-decoration-none">
+              <AveronBrand variant="light" size="lg" />
             </Link>
             <p className="small text-light text-opacity-75 mb-3" style={{ lineHeight: 1.7 }}>
               AVERON Property Consultants is a boutique real estate advisory dedicated exclusively to buying and selling
