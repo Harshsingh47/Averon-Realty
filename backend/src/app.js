@@ -43,6 +43,15 @@ export function createApp() {
   // Serve ONLY public submission media (never private documents)
   app.use('/media/submissions', express.static(PUBLIC_MEDIA_DIR, { maxAge: '7d', immutable: true }));
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      ok: true,
+      service: 'averon-backend',
+      message: 'AVERON Property Consultants REST API is running.',
+      health: '/api/health',
+    });
+  });
+
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/properties', propertiesRoutes);
@@ -68,3 +77,6 @@ export function createApp() {
 
   return app;
 }
+
+const app = createApp();
+export default app;
