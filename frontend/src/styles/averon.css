@@ -853,22 +853,35 @@ button:disabled,
 .averon-input,
 .form-control {
   padding: 0.68rem 0.92rem;
+  min-height: 46px;
 }
 
 .form-control-sm {
   padding: 0.42rem 0.72rem;
   font-size: 0.85rem;
+  min-height: 36px;
 }
 
 .form-select {
-  padding: 0.68rem 2.25rem 0.68rem 0.92rem;
+  padding: 0.62rem 2.25rem 0.62rem 0.92rem;
+  height: 46px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   appearance: none;
   -webkit-appearance: none;
 }
 
 .form-select-sm {
-  padding: 0.42rem 2rem 0.42rem 0.72rem;
+  padding: 0.38rem 2rem 0.38rem 0.72rem;
   font-size: 0.85rem;
+  height: 36px;
+  line-height: 1.3;
+}
+
+select.form-select::picker-icon {
+  display: none;
 }
 
 .form-control:focus,
