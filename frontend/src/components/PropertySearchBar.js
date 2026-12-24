@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Building2, IndianRupee, MapPin, Maximize2, Search } from 'lucide-react';
-import { HIMACHAL_DISTRICTS, PROPERTY_CATEGORIES, TRICITY_DISTRICTS } from '@/data/properties';
+import AveronSelect from '@/components/AveronSelect';
+import { LOCATION_OPTION_GROUPS, PROPERTY_CATEGORIES } from '@/data/properties';
 
 const PRICE_PRESETS = [
   { label: 'Any Min', value: '' },
@@ -32,28 +33,7 @@ const QUICK_DISCOVERY_LINKS = [
   { label: 'Mohali Commercial', href: '/locations/mohali' },
 ];
 
-/** Renders grouped district options covering all 12 Himachal Pradesh districts and Chandigarh Tricity. */
-export function DistrictOptionGroups({ defaultLabel = 'All Locations' }) {
-  return (
-    <>
-      <option value="">{defaultLabel}</option>
-      <optgroup label="Himachal Pradesh Districts">
-        {HIMACHAL_DISTRICTS.map((district) => (
-          <option key={district} value={district}>
-            {district}
-          </option>
-        ))}
-      </optgroup>
-      <optgroup label="Chandigarh Tricity">
-        {TRICITY_DISTRICTS.map((item) => (
-          <option key={item.value} value={item.value}>
-            {item.label}
-          </option>
-        ))}
-      </optgroup>
-    </>
-  );
-}
+const LOCATION_DEFAULT_OPTION = [{ label: 'All Locations', value: '' }];
 
 export default function PropertySearchBar({ variant = 'hero' }) {
   const router = useRouter();
@@ -62,6 +42,14 @@ export default function PropertySearchBar({ variant = 'hero' }) {
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [minArea, setMinArea] = useState('');
+
+  const categoryOptions = useMemo(
+    () => [
+      { label: variant === 'hero' ? 'All Categories' : 'All Property Categories', value: '' },
+      ...PROPERTY_CATEGORIES.map((cat) => ({ label: cat.name, value: cat.name })),
+    ],
+    [variant]
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -87,69 +75,66 @@ export default function PropertySearchBar({ variant = 'hero' }) {
               <label htmlFor="search-loc-hero" className="averon-glass-label">
                 Location
               </label>
-              <select
+              <AveronSelect
                 id="search-loc-hero"
-                className="averon-glass-select"
+                variant="glass"
                 value={location}
-                onChange={(e) => setLocation(e.target.value)}
-              >
-                <DistrictOptionGroups defaultLabel="All Locations" />
-              </select>
+                onChange={setLocation}
+                options={LOCATION_DEFAULT_OPTION}
+                groups={LOCATION_OPTION_GROUPS}
+                placeholder="All Locations"
+                searchPlaceholder="Search district..."
+                searchable
+                ariaLabel="Location"
+              />
             </div>
 
             <div className="averon-glass-field">
               <label htmlFor="search-cat-hero" className="averon-glass-label">
                 Property Type
               </label>
-              <select
+              <AveronSelect
                 id="search-cat-hero"
-                className="averon-glass-select"
+                variant="glass"
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                <option value="">All Categories</option>
-                {PROPERTY_CATEGORIES.map((cat) => (
-                  <option key={cat.slug} value={cat.name}>
-                    {cat.name}
-                  </option>
-                ))}
-              </select>
+                onChange={setCategory}
+                options={categoryOptions}
+                placeholder="All Categories"
+                searchable={false}
+                ariaLabel="Property Type"
+              />
             </div>
 
             <div className="averon-glass-field">
               <label htmlFor="search-min-hero" className="averon-glass-label">
                 Min Price
               </label>
-              <select
+              <AveronSelect
                 id="search-min-hero"
-                className="averon-glass-select"
+                variant="glass"
                 value={minPrice}
-                onChange={(e) => setMinPrice(e.target.value)}
-              >
-                {PRICE_PRESETS.map((p) => (
-                  <option key={p.label} value={p.value}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
+                onChange={setMinPrice}
+                options={PRICE_PRESETS}
+                placeholder="Any Min"
+                searchable={false}
+                ariaLabel="Min Price"
+              />
             </div>
 
             <div className="averon-glass-field">
               <label htmlFor="search-max-hero" className="averon-glass-label">
                 Max Price
               </label>
-              <select
+              <AveronSelect
                 id="search-max-hero"
-                className="averon-glass-select"
+                variant="glass"
                 value={maxPrice}
-                onChange={(e) => setMaxPrice(e.target.value)}
-              >
-                {MAX_PRICE_PRESETS.map((p) => (
-                  <option key={p.label} value={p.value}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
+                onChange={setMaxPrice}
+                options={MAX_PRICE_PRESETS}
+                placeholder="Any Max"
+                searchable={false}
+                ariaLabel="Max Price"
+              />
             </div>
 
             <div className="averon-glass-field averon-glass-field-last">
@@ -204,14 +189,17 @@ export default function PropertySearchBar({ variant = 'hero' }) {
             <MapPin size={12} className="text-averon-gold-dark" />
             <span>Location</span>
           </label>
-          <select
+          <AveronSelect
             id={`search-loc-${variant}`}
-            className="form-select"
+            variant="ivory"
             value={location}
-            onChange={(e) => setLocation(e.target.value)}
-          >
-            <DistrictOptionGroups defaultLabel="All Locations" />
-          </select>
+            onChange={setLocation}
+            options={LOCATION_DEFAULT_OPTION}
+            groups={LOCATION_OPTION_GROUPS}
+            placeholder="All Locations"
+            searchPlaceholder="Search district..."
+            searchable
+          />
         </div>
 
         <div className="col-12 col-md-6 col-lg-3">
@@ -223,19 +211,15 @@ export default function PropertySearchBar({ variant = 'hero' }) {
             <Building2 size={12} className="text-averon-gold-dark" />
             <span>Property Type</span>
           </label>
-          <select
+          <AveronSelect
             id={`search-cat-${variant}`}
-            className="form-select"
+            variant="ivory"
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="">All Property Categories</option>
-            {PROPERTY_CATEGORIES.map((cat) => (
-              <option key={cat.slug} value={cat.name}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
+            onChange={setCategory}
+            options={categoryOptions}
+            placeholder="All Property Categories"
+            searchable={false}
+          />
         </div>
 
         <div className="col-6 col-md-4 col-lg-2">
@@ -247,18 +231,15 @@ export default function PropertySearchBar({ variant = 'hero' }) {
             <IndianRupee size={12} className="text-averon-gold-dark" />
             <span>Min Price</span>
           </label>
-          <select
+          <AveronSelect
             id={`search-min-${variant}`}
-            className="form-select"
+            variant="ivory"
             value={minPrice}
-            onChange={(e) => setMinPrice(e.target.value)}
-          >
-            {PRICE_PRESETS.map((p) => (
-              <option key={p.label} value={p.value}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+            onChange={setMinPrice}
+            options={PRICE_PRESETS}
+            placeholder="Any Min"
+            searchable={false}
+          />
         </div>
 
         <div className="col-6 col-md-4 col-lg-2">
@@ -270,18 +251,15 @@ export default function PropertySearchBar({ variant = 'hero' }) {
             <IndianRupee size={12} className="text-averon-gold-dark" />
             <span>Max Price</span>
           </label>
-          <select
+          <AveronSelect
             id={`search-max-${variant}`}
-            className="form-select"
+            variant="ivory"
             value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-          >
-            {MAX_PRICE_PRESETS.map((p) => (
-              <option key={p.label} value={p.value}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+            onChange={setMaxPrice}
+            options={MAX_PRICE_PRESETS}
+            placeholder="Any Max"
+            searchable={false}
+          />
         </div>
 
         <div className="col-12 col-md-4 col-lg-2">

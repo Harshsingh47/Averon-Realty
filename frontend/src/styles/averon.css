@@ -603,8 +603,10 @@ button:disabled,
 /* Cinematic Full-Bleed Hero & Docked Glass Search */
 .averon-hero-section {
   position: relative;
+  z-index: 5;
   background-color: var(--averon-green-dark);
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   min-height: clamp(660px, 92vh, 840px);
   padding: 7.75rem 0 3.25rem;
   display: flex;
@@ -682,12 +684,16 @@ button:disabled,
 }
 
 .averon-hero-search-dock {
+  position: relative;
+  z-index: 30;
   max-width: 1040px;
   width: 100%;
   margin: 0 auto;
 }
 
 .averon-hero-glass-bar {
+  position: relative;
+  z-index: 35;
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -1308,4 +1314,310 @@ select.form-select::picker-icon {
   .averon-category-overlay {
     padding: 1.15rem;
   }
+}
+
+
+/* Luxury Custom Select Dropdowns (Hero Glass & Warm Ivory) */
+.averon-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.averon-select-wrap.is-open {
+  z-index: 1055;
+}
+
+.averon-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.averon-select-trigger.is-glass {
+  background: transparent;
+  border: 0;
+  padding: 0.1rem 0;
+  color: var(--averon-white);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.averon-select-trigger.is-glass .averon-select-chevron {
+  color: var(--averon-gold-light);
+}
+
+.averon-select-trigger.is-ivory {
+  height: 46px;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-btn);
+  background-color: var(--averon-white);
+  border: 1px solid var(--averon-warm-grey);
+  color: var(--averon-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.averon-select-trigger.is-ivory.is-sm {
+  height: 36px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.averon-select-trigger.is-ivory:hover {
+  border-color: rgba(168, 138, 80, 0.75);
+}
+
+.averon-select-trigger.is-ivory.is-open,
+.averon-select-trigger.is-ivory:focus-visible {
+  border-color: var(--averon-gold);
+  box-shadow: 0 0 0 0.18rem rgba(195, 165, 104, 0.2);
+}
+
+.averon-select-trigger.is-ivory .averon-select-chevron {
+  color: var(--averon-gold-muted);
+}
+
+.averon-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.averon-select-chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.averon-select-chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
+.averon-select-menu {
+  position: absolute;
+  min-width: 100%;
+  width: max(100%, 245px);
+  z-index: 1060;
+  overflow: hidden;
+}
+
+.averon-select-menu.align-left {
+  left: 0;
+}
+
+.averon-select-menu.align-right {
+  right: 0;
+}
+
+.averon-select-menu.pos-down {
+  top: calc(100% + 8px);
+}
+
+.averon-select-menu.pos-up {
+  bottom: calc(100% + 12px);
+}
+
+.averon-select-menu.theme-glass {
+  background: rgba(11, 28, 22, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(195, 165, 104, 0.44);
+  border-radius: 14px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+  padding: 0.45rem;
+}
+
+.averon-select-menu.theme-ivory {
+  background-color: var(--averon-white);
+  border: 1px solid var(--averon-warm-grey);
+  border-top: 2px solid var(--averon-gold);
+  border-radius: 10px;
+  box-shadow: 0 22px 48px rgba(11, 28, 22, 0.14);
+  padding: 0.42rem;
+}
+
+.averon-select-search-box {
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+
+.averon-select-search-icon {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.theme-glass .averon-select-search-icon {
+  color: var(--averon-gold);
+}
+
+.theme-ivory .averon-select-search-icon {
+  color: var(--averon-grey-muted);
+}
+
+.averon-select-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0.3rem 0.65rem 0.3rem 1.9rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.theme-glass .averon-select-search-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(195, 165, 104, 0.32);
+  color: var(--averon-ivory);
+}
+
+.theme-glass .averon-select-search-input::placeholder {
+  color: rgba(247, 245, 239, 0.58);
+}
+
+.theme-glass .averon-select-search-input:focus {
+  border-color: var(--averon-gold);
+}
+
+.theme-ivory .averon-select-search-input {
+  background-color: var(--averon-ivory);
+  border: 1px solid var(--averon-warm-grey);
+  color: var(--averon-charcoal);
+}
+
+.theme-ivory .averon-select-search-input:focus {
+  border-color: var(--averon-gold);
+}
+
+.averon-select-scroll {
+  max-height: 270px;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+  scrollbar-width: thin;
+}
+
+.theme-glass .averon-select-scroll {
+  scrollbar-color: rgba(195, 165, 104, 0.45) transparent;
+}
+
+.theme-ivory .averon-select-scroll {
+  scrollbar-color: rgba(168, 138, 80, 0.45) transparent;
+}
+
+.averon-select-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.averon-select-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.averon-select-scroll::-webkit-scrollbar-thumb {
+  background: rgba(195, 165, 104, 0.45);
+  border-radius: 999px;
+}
+
+.averon-select-group {
+  margin-top: 0.35rem;
+}
+
+.averon-select-group-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.42rem 0.68rem 0.25rem;
+}
+
+.theme-glass .averon-select-group-label {
+  color: var(--averon-gold);
+  border-top: 1px solid rgba(195, 165, 104, 0.16);
+}
+
+.theme-ivory .averon-select-group-label {
+  color: var(--averon-gold-muted);
+  border-top: 1px solid var(--averon-offwhite);
+}
+
+.averon-select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.48rem 0.72rem;
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-glass .averon-select-option {
+  color: rgba(247, 245, 239, 0.9);
+}
+
+.theme-glass .averon-select-option:hover {
+  background: rgba(195, 165, 104, 0.15);
+  color: var(--averon-white);
+}
+
+.theme-glass .averon-select-option.is-selected {
+  background: rgba(195, 165, 104, 0.24);
+  color: var(--averon-gold-light);
+  font-weight: 600;
+}
+
+.theme-ivory .averon-select-option {
+  color: var(--averon-charcoal);
+}
+
+.theme-ivory .averon-select-option:hover {
+  background-color: var(--averon-offwhite);
+  color: var(--averon-green);
+}
+
+.theme-ivory .averon-select-option.is-selected {
+  background-color: var(--averon-gold-tint);
+  color: var(--averon-green);
+  font-weight: 600;
+}
+
+.averon-select-check {
+  flex-shrink: 0;
+}
+
+.theme-glass .averon-select-check {
+  color: var(--averon-gold-light);
+}
+
+.theme-ivory .averon-select-check {
+  color: var(--averon-gold-muted);
+}
+
+.averon-select-empty {
+  padding: 0.9rem 0.75rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.theme-glass .averon-select-empty {
+  color: rgba(247, 245, 239, 0.65);
+}
+
+.theme-ivory .averon-select-empty {
+  color: var(--averon-grey-muted);
 }

@@ -5,11 +5,37 @@ import Link from 'next/link';
 import { ChevronDown, Filter, Loader2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import EditorialHeader from '@/components/EditorialHeader';
 import PropertyCard from '@/components/PropertyCard';
-import { CATEGORY_GROUPS, AREA_UNITS, PROPERTY_CATEGORIES } from '@/data/properties';
-import { DistrictOptionGroups } from '@/components/PropertySearchBar';
+import { AREA_UNITS, LOCATION_OPTION_GROUPS, PROPERTY_CATEGORIES } from '@/data/properties';
+import AveronSelect from '@/components/AveronSelect';
 import { fetchPublicProperties } from '@/lib/api';
 
 const PAGE_SIZE = 6;
+
+const CATEGORY_FILTER_OPTIONS = [
+  { label: 'All Categories', value: '' },
+  ...PROPERTY_CATEGORIES.map((cat) => ({ label: cat.name, value: cat.name })),
+];
+
+const DISTRICT_DEFAULT_OPTION = [{ label: 'All Districts', value: '' }];
+
+const AREA_UNIT_OPTIONS = [
+  { label: 'Any Measurement Unit', value: '' },
+  ...AREA_UNITS.map((unit) => ({ label: unit, value: unit })),
+];
+
+const STATUS_OPTIONS = [
+  { label: 'All Available & Active', value: '' },
+  { label: 'Available', value: 'Available' },
+  { label: 'Under Negotiation', value: 'Under Negotiation' },
+];
+
+const SORT_OPTIONS = [
+  { label: 'Recently Added', value: 'recent' },
+  { label: 'Featured Listings', value: 'featured' },
+  { label: 'Price: Low to High', value: 'price_asc' },
+  { label: 'Price: High to Low', value: 'price_desc' },
+  { label: 'Largest Area', value: 'area_desc' },
+];
 
 export default function PropertyExplorer({
   initialProperties = [],
@@ -206,30 +232,35 @@ export default function PropertyExplorer({
                 </div>
 
                 <div>
-                  <label className="form-label small fw-semibold mb-1">Property Category</label>
-                  <select
-                    className="form-select form-select-sm"
+                  <label htmlFor="filter-cat-select" className="form-label small fw-semibold mb-1">
+                    Property Category
+                  </label>
+                  <AveronSelect
+                    id="filter-cat-select"
+                    variant="ivory-sm"
                     value={filters.category}
-                    onChange={(e) => updateFilter('category', e.target.value)}
-                  >
-                    <option value="">All Categories</option>
-                    {PROPERTY_CATEGORIES.map((cat) => (
-                      <option key={cat.slug} value={cat.name}>
-                        {cat.name}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => updateFilter('category', val)}
+                    options={CATEGORY_FILTER_OPTIONS}
+                    placeholder="All Categories"
+                    searchable={false}
+                  />
                 </div>
 
                 <div>
-                  <label className="form-label small fw-semibold mb-1">District</label>
-                  <select
-                    className="form-select form-select-sm"
+                  <label htmlFor="filter-district-select" className="form-label small fw-semibold mb-1">
+                    District
+                  </label>
+                  <AveronSelect
+                    id="filter-district-select"
+                    variant="ivory-sm"
                     value={filters.district}
-                    onChange={(e) => updateFilter('district', e.target.value)}
-                  >
-                    <DistrictOptionGroups defaultLabel="All Districts" />
-                  </select>
+                    onChange={(val) => updateFilter('district', val)}
+                    options={DISTRICT_DEFAULT_OPTION}
+                    groups={LOCATION_OPTION_GROUPS}
+                    placeholder="All Districts"
+                    searchPlaceholder="Search district..."
+                    searchable
+                  />
                 </div>
 
                 <div className="row g-2">
@@ -281,19 +312,18 @@ export default function PropertyExplorer({
                 </div>
 
                 <div>
-                  <label className="form-label small fw-semibold mb-1">Area Measurement Unit</label>
-                  <select
-                    className="form-select form-select-sm"
+                  <label htmlFor="filter-unit-select" className="form-label small fw-semibold mb-1">
+                    Area Measurement Unit
+                  </label>
+                  <AveronSelect
+                    id="filter-unit-select"
+                    variant="ivory-sm"
                     value={filters.areaUnit}
-                    onChange={(e) => updateFilter('areaUnit', e.target.value)}
-                  >
-                    <option value="">Any Measurement Unit</option>
-                    {AREA_UNITS.map((unit) => (
-                      <option key={unit} value={unit}>
-                        {unit}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => updateFilter('areaUnit', val)}
+                    options={AREA_UNIT_OPTIONS}
+                    placeholder="Any Measurement Unit"
+                    searchable={false}
+                  />
                 </div>
 
                 <div className="row g-2">
@@ -370,16 +400,18 @@ export default function PropertyExplorer({
                     </div>
 
                     <div className="mt-1">
-                      <label className="form-label small fw-semibold mb-1">Property Status</label>
-                      <select
-                        className="form-select form-select-sm"
+                      <label htmlFor="filter-status-select" className="form-label small fw-semibold mb-1">
+                        Property Status
+                      </label>
+                      <AveronSelect
+                        id="filter-status-select"
+                        variant="ivory-sm"
                         value={filters.status}
-                        onChange={(e) => updateFilter('status', e.target.value)}
-                      >
-                        <option value="">All Available &amp; Active</option>
-                        <option value="Available">Available</option>
-                        <option value="Under Negotiation">Under Negotiation</option>
-                      </select>
+                        onChange={(val) => updateFilter('status', val)}
+                        options={STATUS_OPTIONS}
+                        placeholder="All Available & Active"
+                        searchable={false}
+                      />
                     </div>
                   </div>
                 )}
@@ -401,18 +433,18 @@ export default function PropertyExplorer({
                 <label htmlFor="sort-select" className="small text-averon-muted text-nowrap mb-0">
                   Sort by:
                 </label>
-                <select
-                  id="sort-select"
-                  className="form-select form-select-sm"
-                  value={filters.sort}
-                  onChange={(e) => updateFilter('sort', e.target.value)}
-                >
-                  <option value="recent">Recently Added</option>
-                  <option value="featured">Featured Listings</option>
-                  <option value="price_asc">Price: Low to High</option>
-                  <option value="price_desc">Price: High to Low</option>
-                  <option value="area_desc">Largest Area</option>
-                </select>
+                <div style={{ minWidth: '185px' }}>
+                  <AveronSelect
+                    id="sort-select"
+                    variant="ivory-sm"
+                    align="right"
+                    value={filters.sort}
+                    onChange={(val) => updateFilter('sort', val)}
+                    options={SORT_OPTIONS}
+                    placeholder="Recently Added"
+                    searchable={false}
+                  />
+                </div>
               </div>
             </div>
 

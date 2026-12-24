@@ -85,6 +85,17 @@ export const TRICITY_DISTRICTS = [
   { label: 'Panchkula', value: 'Panchkula' },
 ];
 
+export const LOCATION_OPTION_GROUPS = [
+  {
+    label: 'Himachal Pradesh Districts',
+    options: HIMACHAL_DISTRICTS.map((d) => ({ label: d, value: d })),
+  },
+  {
+    label: 'Chandigarh Tricity',
+    options: TRICITY_DISTRICTS,
+  },
+];
+
 /**
  * Phase 1 approved & published public catalog (PublicPropertyDTO shape).
  * Strict privacy: zero owner personal phone, private email, ownership docs, or internal notes.
