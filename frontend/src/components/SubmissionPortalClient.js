@@ -44,6 +44,8 @@ const STEPS = [
   { number: 5, title: 'Authorization' },
 ];
 
+const sanitizePhoneDigits = (raw) => String(raw || '').replace(/\D/g, '').slice(0, 15);
+
 export default function SubmissionPortalClient() {
   const { user } = useAuth();
   return <SubmissionPortalForm key={user?.id || 'guest'} user={user} />;
@@ -56,11 +58,17 @@ function SubmissionPortalForm({ user }) {
   const [submitting, setSubmitting] = useState(false);
   const [submissionRef, setSubmissionRef] = useState('');
 
+  const initialMobile = sanitizePhoneDigits(user?.phone);
+  const initialWhatsapp = sanitizePhoneDigits(user?.profile?.whatsappNumber || user?.phone);
+  const [sameAsMobile, setSameAsMobile] = useState(
+    Boolean(initialMobile && initialMobile === initialWhatsapp)
+  );
+
   const [form, setForm] = useState(() => ({
     submitterType: user?.role === 'AGENT_BROKER' ? 'AUTHORIZED_AGENT' : 'INDIVIDUAL_OWNER',
     fullName: user?.name || '',
-    mobileNumber: user?.phone || '',
-    whatsappNumber: user?.profile?.whatsappNumber || user?.phone || '',
+    mobileNumber: initialMobile,
+    whatsappNumber: initialWhatsapp,
     email: user?.email || '',
     preferredContact: user?.profile?.preferredContactMethod || 'WhatsApp',
     title: '',
@@ -99,6 +107,31 @@ function SubmissionPortalForm({ user }) {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
+  const handleMobileChange = (e) => {
+    const digits = sanitizePhoneDigits(e.target.value);
+    setError('');
+    setForm((prev) => ({
+      ...prev,
+      mobileNumber: digits,
+      whatsappNumber: sameAsMobile ? digits : prev.whatsappNumber,
+    }));
+  };
+
+  const handleWhatsappChange = (e) => {
+    const digits = sanitizePhoneDigits(e.target.value);
+    setError('');
+    setForm((prev) => ({ ...prev, whatsappNumber: digits }));
+  };
+
+  const handleSameAsMobileToggle = (e) => {
+    const checked = e.target.checked;
+    setError('');
+    setSameAsMobile(checked);
+    if (checked) {
+      setForm((prev) => ({ ...prev, whatsappNumber: prev.mobileNumber }));
+    }
+  };
+
   const handleUploadFiles = async (field, kind, filesList) => {
     if (!filesList || filesList.length === 0) return;
     setError('');
@@ -120,6 +153,12 @@ function SubmissionPortalForm({ user }) {
     if (step === 1) {
       if (!form.fullName.trim() || !form.mobileNumber.trim() || !form.email.trim()) {
         return 'Please complete your full name, mobile number, and email address.';
+      }
+      if (!/^\d{10,15}$/.test(form.mobileNumber)) {
+        return 'Please enter a valid 10-to-15 digit mobile number (numbers only).';
+      }
+      if (form.whatsappNumber && !/^\d{10,15}$/.test(form.whatsappNumber)) {
+        return 'Please enter a valid 10-to-15 digit WhatsApp number (numbers only).';
       }
     }
     if (step === 2) {
@@ -333,23 +372,54 @@ function SubmissionPortalForm({ user }) {
                   />
                 </div>
                 <div className="col-md-6">
-                  <label className="form-label small fw-semibold">Mobile Number (Private) *</label>
+                  <label htmlFor="sub-mobile-number" className="form-label small fw-semibold">
+                    Mobile Number (Private) *
+                  </label>
                   <input
+                    id="sub-mobile-number"
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={15}
                     className="form-control"
                     value={form.mobileNumber}
-                    onChange={(e) => updateField('mobileNumber', e.target.value)}
-                    placeholder="+91 98XXX XXXXX"
+                    onChange={handleMobileChange}
+                    placeholder="e.g. 9876543210 (numbers only)"
                   />
                 </div>
                 <div className="col-md-6">
-                  <label className="form-label small fw-semibold">WhatsApp Number</label>
+                  <div className="d-flex justify-content-between align-items-center mb-2 gap-2">
+                    <label htmlFor="sub-whatsapp-number" className="form-label small fw-semibold mb-0">
+                      WhatsApp Number
+                    </label>
+                    <div className="form-check form-check-inline m-0 d-inline-flex align-items-center gap-1">
+                      <input
+                        id="sub-whatsapp-same"
+                        type="checkbox"
+                        className="form-check-input mt-0"
+                        checked={sameAsMobile}
+                        onChange={handleSameAsMobileToggle}
+                      />
+                      <label
+                        htmlFor="sub-whatsapp-same"
+                        className="form-check-label text-averon-muted"
+                        style={{ fontSize: '0.78rem', cursor: 'pointer' }}
+                      >
+                        Same as mobile
+                      </label>
+                    </div>
+                  </div>
                   <input
+                    id="sub-whatsapp-number"
                     type="tel"
-                    className="form-control"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={15}
+                    readOnly={sameAsMobile}
+                    className={`form-control ${sameAsMobile ? 'bg-averon-offwhite text-averon-muted' : ''}`}
                     value={form.whatsappNumber}
-                    onChange={(e) => updateField('whatsappNumber', e.target.value)}
-                    placeholder="Same as mobile or alternate WhatsApp"
+                    onChange={handleWhatsappChange}
+                    placeholder={sameAsMobile ? 'Auto-filled from mobile number' : 'Numbers only or check same as mobile'}
                   />
                 </div>
                 <div className="col-md-6">
