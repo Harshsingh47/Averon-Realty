@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Building2, IndianRupee, MapPin, Maximize2, Search } from 'lucide-react';
-import { PROPERTY_CATEGORIES } from '@/data/properties';
+import { HIMACHAL_DISTRICTS, PROPERTY_CATEGORIES, TRICITY_DISTRICTS } from '@/data/properties';
 
 const PRICE_PRESETS = [
   { label: 'Any Min', value: '' },
@@ -32,6 +32,29 @@ const QUICK_DISCOVERY_LINKS = [
   { label: 'Mohali Commercial', href: '/locations/mohali' },
 ];
 
+/** Renders grouped district options covering all 12 Himachal Pradesh districts and Chandigarh Tricity. */
+export function DistrictOptionGroups({ defaultLabel = 'All Locations' }) {
+  return (
+    <>
+      <option value="">{defaultLabel}</option>
+      <optgroup label="Himachal Pradesh Districts">
+        {HIMACHAL_DISTRICTS.map((district) => (
+          <option key={district} value={district}>
+            {district}
+          </option>
+        ))}
+      </optgroup>
+      <optgroup label="Chandigarh Tricity">
+        {TRICITY_DISTRICTS.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </optgroup>
+    </>
+  );
+}
+
 export default function PropertySearchBar({ variant = 'hero' }) {
   const router = useRouter();
   const [location, setLocation] = useState('');
@@ -43,7 +66,7 @@ export default function PropertySearchBar({ variant = 'hero' }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const params = new URLSearchParams();
-    if (location.trim()) params.set('q', location.trim());
+    if (location.trim()) params.set('district', location.trim());
     if (category) params.set('category', category);
     if (minPrice) params.set('minPrice', minPrice);
     if (maxPrice) params.set('maxPrice', maxPrice);
@@ -64,14 +87,14 @@ export default function PropertySearchBar({ variant = 'hero' }) {
               <label htmlFor="search-loc-hero" className="averon-glass-label">
                 Location
               </label>
-              <input
+              <select
                 id="search-loc-hero"
-                type="text"
-                className="averon-glass-input"
-                placeholder="Solan, Kasauli, Shimla..."
+                className="averon-glass-select"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-              />
+              >
+                <DistrictOptionGroups defaultLabel="All Locations" />
+              </select>
             </div>
 
             <div className="averon-glass-field">
@@ -181,14 +204,14 @@ export default function PropertySearchBar({ variant = 'hero' }) {
             <MapPin size={12} className="text-averon-gold-dark" />
             <span>Location</span>
           </label>
-          <input
+          <select
             id={`search-loc-${variant}`}
-            type="text"
-            className="form-control"
-            placeholder="Solan, Kasauli, Shimla, Chandigarh..."
+            className="form-select"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-          />
+          >
+            <DistrictOptionGroups defaultLabel="All Locations" />
+          </select>
         </div>
 
         <div className="col-12 col-md-6 col-lg-3">

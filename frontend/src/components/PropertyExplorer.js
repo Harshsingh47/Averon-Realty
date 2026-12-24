@@ -6,9 +6,9 @@ import { ChevronDown, Filter, Loader2, RotateCcw, Search, SlidersHorizontal } fr
 import EditorialHeader from '@/components/EditorialHeader';
 import PropertyCard from '@/components/PropertyCard';
 import { CATEGORY_GROUPS, AREA_UNITS, PROPERTY_CATEGORIES } from '@/data/properties';
+import { DistrictOptionGroups } from '@/components/PropertySearchBar';
 import { fetchPublicProperties } from '@/lib/api';
 
-const DISTRICTS = ['Solan', 'Shimla', 'Chandigarh', 'SAS Nagar (Mohali)', 'Panchkula'];
 const PAGE_SIZE = 6;
 
 export default function PropertyExplorer({
@@ -228,12 +228,7 @@ export default function PropertyExplorer({
                     value={filters.district}
                     onChange={(e) => updateFilter('district', e.target.value)}
                   >
-                    <option value="">All Districts</option>
-                    {DISTRICTS.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
+                    <DistrictOptionGroups defaultLabel="All Districts" />
                   </select>
                 </div>
 

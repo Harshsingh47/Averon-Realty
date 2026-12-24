@@ -769,7 +769,8 @@ button:disabled,
   display: none;
 }
 
-.averon-glass-select option {
+.averon-glass-select option,
+.averon-glass-select optgroup {
   color: var(--averon-charcoal);
   background-color: var(--averon-white);
 }

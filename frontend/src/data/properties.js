@@ -64,6 +64,27 @@ export const CATEGORY_GROUPS = [
 
 export const AREA_UNITS = ['Bigha', 'Biswa', 'Kanal', 'Marla', 'Sq Ft', 'Sq Yards', 'Acre'];
 
+export const HIMACHAL_DISTRICTS = [
+  'Bilaspur',
+  'Chamba',
+  'Hamirpur',
+  'Kangra',
+  'Kinnaur',
+  'Kullu',
+  'Lahaul and Spiti',
+  'Mandi',
+  'Shimla',
+  'Sirmaur',
+  'Solan',
+  'Una',
+];
+
+export const TRICITY_DISTRICTS = [
+  { label: 'Chandigarh', value: 'Chandigarh' },
+  { label: 'Mohali (SAS Nagar)', value: 'Mohali' },
+  { label: 'Panchkula', value: 'Panchkula' },
+];
+
 /**
  * Phase 1 approved & published public catalog (PublicPropertyDTO shape).
  * Strict privacy: zero owner personal phone, private email, ownership docs, or internal notes.
