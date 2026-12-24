@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronDown, Filter, Loader2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import EditorialHeader from '@/components/EditorialHeader';
 import PropertyCard from '@/components/PropertyCard';
-import { AREA_UNITS, LOCATION_OPTION_GROUPS, PROPERTY_CATEGORIES } from '@/data/properties';
+import { AREA_UNITS, CATEGORY_GROUPS, LOCATION_OPTION_GROUPS, PROPERTY_CATEGORIES } from '@/data/properties';
 import AveronSelect from '@/components/AveronSelect';
 import { fetchPublicProperties } from '@/lib/api';
 
