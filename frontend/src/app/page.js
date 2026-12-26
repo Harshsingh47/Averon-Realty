@@ -12,13 +12,11 @@ import {
   MessageCircle,
   MessageSquareQuote,
   PhoneCall,
-  PlusCircle,
-  ShieldCheck,
   UserCheck,
 } from 'lucide-react';
+import HeroShowcaseBanner from '@/components/HeroShowcaseBanner';
 import PropertyCard from '@/components/PropertyCard';
-import PropertySearchBar from '@/components/PropertySearchBar';
-import { Reveal, StaggerGrid, StaggerItem, SubtleEntrance } from '@/components/MotionPrimitives';
+import { Reveal, StaggerGrid, StaggerItem } from '@/components/MotionPrimitives';
 import { CATEGORY_GROUPS } from '@/data/properties';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/config';
 import { fetchPublicProperties, fetchPublishedTestimonials } from '@/lib/api';
@@ -137,77 +135,8 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
 
-      {/* SECTION 1: CINEMATIC HERO WITH DOCKED GLASS SEARCH */}
-      <section className="averon-hero-section">
-        <div className="averon-hero-bg" aria-hidden="true" />
-        <div className="averon-hero-overlay" aria-hidden="true" />
-
-        <div className="container position-relative averon-hero-inner" style={{ zIndex: 2 }}>
-          <div className="averon-hero-copy-wrap">
-            <SubtleEntrance delay={0.04} y={8}>
-              <span className="averon-eyebrow averon-eyebrow-light">
-                Himachal Pradesh · Chandigarh · Mohali · Panchkula
-              </span>
-            </SubtleEntrance>
-
-            <SubtleEntrance delay={0.1} y={14}>
-              <h1 className="averon-hero-title mb-3">
-                Find the Right Property.
-                <span className="averon-hero-title-accent">Make the Right Move.</span>
-              </h1>
-            </SubtleEntrance>
-
-            <SubtleEntrance delay={0.18} y={12}>
-              <p className="averon-hero-lead mb-4">
-                Discover land, villas, hotels, resorts and commercial properties with AVERON Property Consultants.
-              </p>
-            </SubtleEntrance>
-
-            <SubtleEntrance delay={0.24} y={10}>
-              <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
-                <Link
-                  href="/buy-properties"
-                  className="btn btn-averon-gold rounded-pill d-inline-flex align-items-center gap-2 averon-arrow-shift px-4"
-                >
-                  <span>Buy Property</span>
-                  <ArrowRight size={15} />
-                </Link>
-                <Link
-                  href="/list-your-property"
-                  className="btn btn-averon-outline-light rounded-pill d-inline-flex align-items-center gap-2 px-4"
-                >
-                  <PlusCircle size={15} />
-                  <span>List Your Property</span>
-                </Link>
-              </div>
-            </SubtleEntrance>
-
-            <SubtleEntrance delay={0.3} y={8}>
-              <div className="averon-hero-trust-row">
-                <span className="averon-hero-trust-item">
-                  <ShieldCheck size={14} className="text-averon-gold flex-shrink-0" />
-                  <span>Reviewed Mandates Only</span>
-                </span>
-                <span className="averon-hero-trust-item">
-                  <CheckCircle2 size={14} className="text-averon-gold flex-shrink-0" />
-                  <span>Protected Private Contacts</span>
-                </span>
-                <span className="averon-hero-trust-item">
-                  <CheckCircle2 size={14} className="text-averon-gold flex-shrink-0" />
-                  <span>Buying &amp; Selling Exclusively</span>
-                </span>
-              </div>
-            </SubtleEntrance>
-          </div>
-
-          {/* SECTION 2: CENTERED FLOATING GLASS SEARCH & CURATED CHIPS */}
-          <SubtleEntrance delay={0.34} y={14}>
-            <div id="property-search" className="w-100">
-              <PropertySearchBar variant="hero" />
-            </div>
-          </SubtleEntrance>
-        </div>
-      </section>
+      {/* SECTION 1 & 2: MULTI-SLIDE ARCHITECTURAL HERO SHOWCASE + DOCKED GLASS SEARCH */}
+      <HeroShowcaseBanner />
 
       {/* SECTION 3: FEATURED PROPERTIES */}
       <section className="py-5 bg-averon-ivory">

@@ -613,13 +613,29 @@ button:disabled,
   flex-direction: column;
 }
 
-.averon-hero-bg {
+.averon-hero-slides {
   position: absolute;
   inset: 0;
-  background-image: url('/images/hero-forest-villa.jpg');
-  background-size: cover;
-  background-position: 70% 42%;
+  overflow: hidden;
   z-index: 0;
+  pointer-events: none;
+}
+
+.averon-hero-slide-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.averon-hero-slide-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
 }
 
 .averon-hero-overlay {
@@ -1628,4 +1644,127 @@ select.form-select::picker-icon {
 
 .theme-ivory .averon-select-empty {
   color: var(--averon-grey-muted);
+}
+
+
+/* Hero Architectural Banner Spotlight Card */
+.averon-banner-spotlight {
+  width: 100%;
+  max-width: 345px;
+  background: rgba(11, 28, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(195, 165, 104, 0.4);
+  border-top: 2px solid var(--averon-gold);
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.36);
+}
+
+.averon-banner-spotlight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.72rem;
+  margin-bottom: 0.78rem;
+  border-bottom: 1px solid rgba(195, 165, 104, 0.22);
+}
+
+.averon-banner-counter {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--averon-gold-light);
+}
+
+.averon-banner-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.averon-banner-dot {
+  width: 16px;
+  height: 3px;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background-color: rgba(247, 245, 239, 0.26);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.averon-banner-dot.is-active {
+  width: 28px;
+  background-color: var(--averon-gold);
+}
+
+.averon-banner-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(247, 245, 239, 0.08);
+  border: 1px solid rgba(195, 165, 104, 0.35);
+  color: var(--averon-ivory);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.averon-banner-arrow-btn:hover {
+  background: rgba(195, 165, 104, 0.22);
+  border-color: var(--averon-gold);
+  color: var(--averon-gold-light);
+}
+
+.averon-banner-slide-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--averon-gold);
+  margin-bottom: 0.3rem;
+}
+
+.averon-banner-slide-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--averon-white);
+  margin-bottom: 0.38rem;
+}
+
+.averon-banner-slide-caption {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(247, 245, 239, 0.82);
+  margin-bottom: 0.72rem;
+}
+
+.averon-banner-slide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--averon-gold-light);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.averon-banner-slide-link:hover {
+  color: var(--averon-white);
+}
+
+@media (max-width: 991.98px) {
+  .averon-banner-spotlight {
+    max-width: 100%;
+    padding: 0.95rem 1rem;
+  }
 }
