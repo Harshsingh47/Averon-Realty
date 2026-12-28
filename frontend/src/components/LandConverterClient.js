@@ -230,7 +230,7 @@ export default function LandConverterClient({ initialValue = '2', initialUnit = 
                     type="button"
                     onClick={() => setStandardId(std.id)}
                     className={`btn btn-sm rounded-pill px-3 ${
-                      active ? 'btn-averon-green' : 'btn-averon-outline'
+                      active ? 'btn-averon-primary' : 'btn-averon-outline'
                     }`}
                   >
                     {std.shortLabel}
@@ -250,7 +250,12 @@ export default function LandConverterClient({ initialValue = '2', initialUnit = 
                   <Calculator size={20} className="text-averon-gold-dark" />
                   <span>Convert Land Area</span>
                 </h2>
-                <span className="averon-badge-soft">Live Conversion</span>
+                <span
+                  className="badge rounded-pill border border-averon bg-averon-offwhite text-averon-green px-3 py-2 fw-semibold text-uppercase"
+                  style={{ fontSize: '0.66rem', letterSpacing: '0.1em' }}
+                >
+                  Live Conversion
+                </span>
               </div>
 
               <div className="mb-3">
@@ -565,7 +570,7 @@ export default function LandConverterClient({ initialValue = '2', initialUnit = 
               <div className="d-flex flex-wrap gap-2 pt-3 mt-3 border-top border-averon">
                 <Link
                   href="/buy-properties"
-                  className="btn btn-averon-green btn-sm d-inline-flex align-items-center gap-2 averon-arrow-shift"
+                  className="btn btn-averon-primary btn-sm d-inline-flex align-items-center gap-2 averon-arrow-shift"
                 >
                   <span>Browse Properties</span>
                   <ArrowRight size={14} />
