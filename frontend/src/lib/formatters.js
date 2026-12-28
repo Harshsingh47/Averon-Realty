@@ -15,7 +15,7 @@ export function formatIndianCurrency(amount, priceOnRequest = false) {
 }
 
 export function formatArea(value, unit) {
-  if (!value) return 'Area on Request';
+  if (!value || Number(value) <= 0) return 'Area on Request';
   return `${value} ${unit || ''}`.trim();
 }
 

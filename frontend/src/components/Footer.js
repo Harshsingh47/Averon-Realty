@@ -166,31 +166,13 @@ export default function Footer() {
 
             <div className="d-flex gap-3 mt-3 pt-1 small">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/averonrealty/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-light link-opacity-75 link-opacity-100-hover text-decoration-none"
-                aria-label="AVERON Instagram"
+                aria-label="AVERON Instagram (@averonrealty)"
               >
-                Instagram
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-light link-opacity-75 link-opacity-100-hover text-decoration-none"
-                aria-label="AVERON LinkedIn"
-              >
-                LinkedIn
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-light link-opacity-75 link-opacity-100-hover text-decoration-none"
-                aria-label="AVERON Facebook"
-              >
-                Facebook
+                Instagram (@averonrealty)
               </a>
             </div>
           </div>
