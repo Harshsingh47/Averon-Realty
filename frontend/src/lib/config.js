@@ -2,10 +2,10 @@ export const SITE_CONFIG = {
   brandName: 'AVERON',
   businessName: 'AVERON Property Consultants',
   tagline: 'Find the Right Property. Make the Right Move.',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://averon.in',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919800000000',
-  officialEmail: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || 'consult@averon.in',
-  officePhoneDisplay: '+91 98000 00000',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.averonestates.in',
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919418923918',
+  officialEmail: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || 'averon.estate@gmail.com',
+  officePhoneDisplay: process.env.NEXT_PUBLIC_OFFICE_PHONE_DISPLAY || '+91 94189 23918',
   markets: ['Himachal Pradesh', 'Chandigarh', 'Mohali', 'Panchkula'],
   featuredLocations: [
     {

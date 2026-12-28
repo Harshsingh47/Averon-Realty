@@ -458,8 +458,8 @@ async function main() {
       contentType: 'SETTINGS',
       title: 'Official AVERON WhatsApp Desk',
       dataJson: {
-        whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919800000000',
-        officialEmail: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || 'consult@averon.in',
+        whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919418923918',
+        officialEmail: process.env.NEXT_PUBLIC_OFFICIAL_EMAIL || 'averon.estate@gmail.com',
       },
       isPublished: true,
       updatedById: adminUser?.id || null,
