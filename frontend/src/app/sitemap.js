@@ -13,6 +13,7 @@ export default async function sitemap() {
     '/commercial-properties',
     '/residential-properties',
     '/list-your-property',
+    '/land-converter',
     '/about',
     '/contact',
     '/privacy-policy',

@@ -61,6 +61,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/land-converter" className="link-light link-opacity-75 link-opacity-100-hover text-decoration-none">
+                  Land Area Converter
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="link-light link-opacity-75 link-opacity-100-hover text-decoration-none">
                   About Us
                 </Link>

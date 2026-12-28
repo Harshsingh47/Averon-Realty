@@ -215,8 +215,19 @@ export default function PropertyDetailClient({ property, similarProperties }) {
               <div className="display-6 font-serif fw-bold text-averon-green tabular-nums lh-sm mb-1">
                 {formatIndianCurrency(property.askingPrice, property.priceOnRequest)}
               </div>
-              <div className="small text-averon-muted">
-                Measured Area: <strong className="text-dark">{formatArea(property.areaValue, property.areaUnit)}</strong>
+              <div className="small text-averon-muted d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span>
+                  Measured Area: <strong className="text-dark">{formatArea(property.areaValue, property.areaUnit)}</strong>
+                </span>
+                {Number(property.areaValue) > 0 && (
+                  <Link
+                    href={`/land-converter?value=${encodeURIComponent(property.areaValue)}&unit=${encodeURIComponent(property.areaUnit)}`}
+                    className="text-averon-green fw-semibold text-decoration-underline"
+                    style={{ fontSize: '0.78rem' }}
+                  >
+                    Convert units
+                  </Link>
+                )}
               </div>
             </div>
           </div>

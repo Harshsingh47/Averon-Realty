@@ -177,6 +177,13 @@ export default function Navbar() {
                       >
                         Browse All 10 Categories
                       </Link>
+                      <Link
+                        href="/land-converter"
+                        onClick={() => setCatOpen(false)}
+                        className="averon-dropdown-link text-averon-gold-dark fw-semibold"
+                      >
+                        Land Area Converter
+                      </Link>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -308,6 +315,9 @@ export default function Navbar() {
                 ))}
 
                 <div className="border-top border-averon my-2" />
+                <Link href="/land-converter" onClick={() => setMobileOpen(false)} className="averon-dropdown-link">
+                  Land Area Converter
+                </Link>
                 <Link href="/about" onClick={() => setMobileOpen(false)} className="averon-dropdown-link">
                   About Us
                 </Link>
